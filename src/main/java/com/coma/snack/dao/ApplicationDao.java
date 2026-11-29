@@ -28,7 +28,7 @@ public class ApplicationDao {
     }
 
     // 신청 저장 후, 새로 생긴 신청 번호(application_id) 반환
-    public Long insert(Integer eventId, ApplyRequest req) {
+    public Integer insert(Integer eventId, ApplyRequest req) {
         String sql = "INSERT INTO application "
                 + "(event_id, option_id, student_id, name, phone, pickup_date) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";

@@ -59,7 +59,7 @@ public class EventService {
     }
     
  // 행사 정보 GET -- /api/events/{eventId}
-    public EventDetailDto getEventDetail(Long eventId) {
+    public EventDetailDto getEventDetail(Integer eventId) {
         EventDto event = eventDao.findById(eventId);
         if (event == null) {
             throw new ApplyException(ErrorCode.EVENT_NOT_FOUND);
