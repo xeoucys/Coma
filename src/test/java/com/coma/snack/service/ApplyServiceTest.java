@@ -30,8 +30,8 @@ class ApplyServiceTest {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    private static final Long EVENT_ID = 1L;
-    private static final Long OPTION_ID = 1L;
+    private static final Integer EVENT_ID = 1;
+    private static final Integer OPTION_ID = 1;
 
     private LocalDate pickupDate;
     private AtomicInteger success;
