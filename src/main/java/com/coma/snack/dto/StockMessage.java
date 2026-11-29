@@ -3,8 +3,8 @@ package com.coma.snack.dto;
 public class StockMessage {
 
     private String type; //stock
-    private Long eventId;
-    private Long optionId;
+    private Integer eventId;
+    private Integer optionId;
     private int remaining;
 
     public StockMessage() {
@@ -18,19 +18,19 @@ public class StockMessage {
 		this.type = type;
 	}
 
-	public Long getEventId() {
+	public Integer getEventId() {
 		return eventId;
 	}
 
-	public void setEventId(Long eventId) {
+	public void setEventId(Integer eventId) {
 		this.eventId = eventId;
 	}
 
-	public Long getOptionId() {
+	public Integer getOptionId() {
 		return optionId;
 	}
 
-	public void setOptionId(Long optionId) {
+	public void setOptionId(Integer optionId) {
 		this.optionId = optionId;
 	}
 

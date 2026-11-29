@@ -2,8 +2,8 @@ package com.coma.snack.dto;
 
 public class OptionDto {
 	
-	private Long optionId;   // option_id
-    private Long eventId;    // event_id
+	private Integer optionId;   // option_id
+    private Integer eventId;    // event_id
     private String name;     // name
     private int capacity;    // capacity
     private int remaining;   // remaining
@@ -11,19 +11,19 @@ public class OptionDto {
     public OptionDto() {
     }
 
-	public Long getOptionId() {
+	public Integer getOptionId() {
 		return optionId;
 	}
 
-	public void setOptionId(Long optionId) {
+	public void setOptionId(Integer optionId) {
 		this.optionId = optionId;
 	}
 
-	public Long getEventId() {
+	public Integer getEventId() {
 		return eventId;
 	}
 
-	public void setEventId(Long eventId) {
+	public void setEventId(Integer eventId) {
 		this.eventId = eventId;
 	}
 
