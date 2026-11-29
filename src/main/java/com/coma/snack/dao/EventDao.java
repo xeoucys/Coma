@@ -3,8 +3,8 @@
  *
  * TODO (JdbcTemplate 사용)
  * - findAll(): List<EventDto>
- * - findById(Long eventId): EventDto
- * - findPickupDates(Long eventId): List<LocalDate>
+ * - findById(Integer eventId): EventDto
+ * - findPickupDates(Integer eventId): List<LocalDate>
  */
 package com.coma.snack.dao;
 import java.time.LocalDate;
@@ -37,13 +37,13 @@ public class EventDao {
         return jdbcTemplate.query(SELECT_EVENT + "ORDER BY open_at DESC", EVENT_MAPPER);
     }
     
-    public EventDto findById(Long eventId) {
+    public EventDto findById(Integer eventId) {
     	List<EventDto> list = jdbcTemplate.query(
                 SELECT_EVENT + "WHERE event_id = ?", EVENT_MAPPER, eventId);
     	return list.isEmpty() ? null : list.get(0);
     }
     
-    public List<LocalDate> findPickupDates(Long eventId) {
+    public List<LocalDate> findPickupDates(Integer eventId) {
         return jdbcTemplate.query(
                 "SELECT pickup_date FROM event_pickup_date "
                         + "WHERE event_id = ? ORDER BY pickup_date",

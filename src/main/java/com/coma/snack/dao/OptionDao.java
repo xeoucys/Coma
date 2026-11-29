@@ -12,9 +12,9 @@ import com.coma.snack.dto.*;
  * event_option 테이블 접근 (담당: 변연경)
  *
  * TODO (JdbcTemplate 사용)
- * - findByEventId(Long eventId): List<OptionDto>
- * - findById(Long optionId): OptionDto
- * - decreaseRemaining(Long optionId): int   ← 바뀐 행 수 반환
+ * - findByEventId(Integer eventId): List<OptionDto>
+ * - findById(Integer optionId): OptionDto
+ * - decreaseRemaining(Integer optionId): int   ← 바뀐 행 수 반환
  *   UPDATE event_option SET remaining = remaining - 1
  *   WHERE option_id = ? AND remaining > 0
  */
@@ -36,17 +36,17 @@ public class OptionDao {
      this.jdbcTemplate = jdbcTemplate;
  }
 
- public List<OptionDto> findByEventId(Long eventId) {
+ public List<OptionDto> findByEventId(Integer eventId) {
      return jdbcTemplate.query(SELECT_OPTION + "WHERE event_id = ? ORDER BY option_id", OPTION_MAPPER, eventId);
  }
 
- public OptionDto findById(Long optionId) {
+ public OptionDto findById(Integer optionId) {
      List<OptionDto> list =
              jdbcTemplate.query(SELECT_OPTION + "WHERE option_id = ?", OPTION_MAPPER, optionId);
      return list.isEmpty() ? null : list.get(0);
  }
  
- public int decreaseRemaining(Long optionId) {
+ public int decreaseRemaining(Integer optionId) {
      String sql = "UPDATE event_option SET remaining = remaining - 1 "
                 + "WHERE option_id = ? AND remaining > 0";
      return jdbcTemplate.update(sql, optionId);
