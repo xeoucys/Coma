@@ -111,7 +111,9 @@ class ApplyServiceTest {
     @Test
     void 정원1에_10명_동시신청하면_1명만_성공() throws InterruptedException {
         jdbcTemplate.update("UPDATE event_option SET remaining = 1 WHERE option_id = ?", OPTION_ID);
-
+        // 모든 옵션을 정원만큼 채우기 (다른 옵션이 품절이라 행사가 마감되는 일이 없도록)
+        jdbcTemplate.update("UPDATE event_option SET remaining = capacity WHERE event_id = ?", EVENT_ID);
+        
         String[] studentIds = new String[10];
         for (int i = 0; i < 10; i++) {
             studentIds[i] = "990000" + i;
@@ -126,7 +128,9 @@ class ApplyServiceTest {
     @Test
     void 같은학번으로_5번_동시신청하면_1번만_성공() throws InterruptedException {
         jdbcTemplate.update("UPDATE event_option SET remaining = 10 WHERE option_id = ?", OPTION_ID);
-
+        // 모든 옵션을 정원만큼 채우기 (다른 옵션이 품절이라 행사가 마감되는 일이 없도록)
+        jdbcTemplate.update("UPDATE event_option SET remaining = capacity WHERE event_id = ?", EVENT_ID);
+        
         String[] studentIds = { "9900000", "9900000", "9900000", "9900000", "9900000" };
         applyAtOnce(studentIds);
 
