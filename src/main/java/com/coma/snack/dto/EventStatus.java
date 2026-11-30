@@ -7,6 +7,6 @@ package com.coma.snack.dto;
  */
 public enum EventStatus {
     UPCOMING, // 오픈 전
-    OPEN,     // 진행 중
-    CLOSED    // 마감
+    OPEN, // 진행 중
+    CLOSED // 마감
 }
