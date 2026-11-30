@@ -7,7 +7,9 @@
  * - findPickupDates(Integer eventId): List<LocalDate>
  */
 package com.coma.snack.dao;
+import java.sql.Timestamp;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
@@ -50,4 +52,10 @@ public class EventDao {
                 (rs, rowNum) -> rs.getDate("pickup_date").toLocalDate(),
                 eventId);
     }
+    
+    public int closeExpired(LocalDateTime now) {
+        String sql = "UPDATE event SET closed = TRUE WHERE closed = FALSE AND close_at <= ?";
+        return jdbcTemplate.update(sql, Timestamp.valueOf(now));
+    }
+    
 }
