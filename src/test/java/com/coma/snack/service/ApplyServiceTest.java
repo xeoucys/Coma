@@ -13,11 +13,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.coma.snack.dao.EventDao;
 import com.coma.snack.dto.ApplyRequest;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
+import com.coma.snack.dto.ApplyResponse;
 
 @SpringBootTest
 class ApplyServiceTest {
@@ -160,5 +163,33 @@ class ApplyServiceTest {
 
         assertEquals(ErrorCode.INVALID_STUDENT, e.getErrorCode());
         assertEquals(30, getRemaining());
+    }
+    
+    // 자동 마감 테스트
+    @Test
+    void 마지막_1개를_신청하면_행사_마감() {
+        // 옵션 1은 1개, 나머지 옵션은 모두 품절
+        jdbcTemplate.update("UPDATE event_option SET remaining = 0 WHERE event_id = ?", EVENT_ID);
+        jdbcTemplate.update("UPDATE event_option SET remaining = 1 WHERE option_id = ?", OPTION_ID);
+
+        ApplyResponse response = applyService.apply(EVENT_ID, makeRequest("9900000"));
+
+        assertTrue(response.isEventClosed());
+        Boolean closed = jdbcTemplate.queryForObject(
+                "SELECT closed FROM event WHERE event_id = ?", Boolean.class, EVENT_ID);
+        assertTrue(closed);
+    }
+
+    @Test
+    void 남은_옵션이_있으면_마감되지_않음() {
+        // 옵션 1은 1개, 나머지 옵션은 정원 그대로 (setUp)
+        jdbcTemplate.update("UPDATE event_option SET remaining = 1 WHERE option_id = ?", OPTION_ID);
+
+        ApplyResponse response = applyService.apply(EVENT_ID, makeRequest("9900000"));
+
+        assertFalse(response.isEventClosed());
+        Boolean closed = jdbcTemplate.queryForObject(
+                "SELECT closed FROM event WHERE event_id = ?", Boolean.class, EVENT_ID);
+        assertFalse(closed);
     }
 }
