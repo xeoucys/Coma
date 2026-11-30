@@ -45,6 +45,9 @@ public class ApplyController {
 
         // 신청이 commit된 뒤에 남은 수량 알림
         stockNotifier.notifyStock(eventId, response.getOptionId(), response.getRemaining());
+        if(response.isEventClosed()) {
+        	stockNotifier.notifyClosed(eventId);
+        }
         return response;
     }
 }
