@@ -25,7 +25,8 @@
                        maxlength="7"
                        required
 					   oninvalid="this.setCustomValidity('학번을 7자리 숫자로 입력해주세요.')"
-					   oninput="this.setCustomValidity('')">
+					   oninput="this.setCustomValidity('')"
+					   onblur="this.reportValidity()">
             </section>
             
             <!-- 이름 -->
@@ -39,7 +40,8 @@
                        placeholder="김이화"
                        required
 					   oninvalid="this.setCustomValidity('이름을 입력해주세요')"
-					   oninput="this.setCustomValidity('')">
+					   oninput="this.setCustomValidity('')"
+					   onblur="this.reportValidity()">
             </section>
             
             <!-- 등록 버튼 -->

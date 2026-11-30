@@ -30,11 +30,11 @@ async function apply(eventId, request){
 // - 관리자 API (/api/admin/...)
 
 //학생회비 납부자 등록
-async function registerMember(){
-	const response = await fetch(`api/admin/members`,
+async function registerMember(request){
+	const response = await fetch(`/api/admin/members`,
 		{
 			method: "POST",
-			header: {
+			headers: {
 				"Content-Type": "application/json"
 			},
 			body: JSON.stringify(request)
