@@ -25,6 +25,12 @@ async function apply(eventId, request){
 	
 	return await response.json();
 }
+
+async function getMyApplications(studentId, name){
+	const response = await fetch(`/api/appications?studentId=${studentId}&name=${name}`);
+	
+	return await response.json();
+}
 // 2순위 이후
 // - getMyApplications(studentId, name) → GET /api/applications
 // - 관리자 API (/api/admin/...)
