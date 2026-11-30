@@ -5,8 +5,8 @@ public class ApplyResponse {
 	private boolean success; // 성공 여부
     private String code; // 결과 코드 (SUCCESS, SOLD_OUT 등)
     private String message; // 안내 메시지
-    private Long applicationId; // 생성된 신청 번호 (성공 시)
-    private Long optionId; // 신청한 옵션 번호 (성공 시)
+    private Integer applicationId; // 생성된 신청 번호 (성공 시)
+    private Integer optionId; // 신청한 옵션 번호 (성공 시)
     private int remaining; // 신청 후 남은 수량 (성공 시)
     private boolean eventClosed; // 이 신청으로 행사가 마감됐는지 (2순위)
 
@@ -37,19 +37,19 @@ public class ApplyResponse {
 		this.message = message;
 	}
 
-	public Long getApplicationId() {
+	public Integer getApplicationId() {
 		return applicationId;
 	}
 
-	public void setApplicationId(Long applicationId) {
+	public void setApplicationId(Integer applicationId) {
 		this.applicationId = applicationId;
 	}
 
-	public Long getOptionId() {
+	public Integer getOptionId() {
 		return optionId;
 	}
 
-	public void setOptionId(Long optionId) {
+	public void setOptionId(Integer optionId) {
 		this.optionId = optionId;
 	}
 

@@ -6,7 +6,7 @@ import java.util.List;
 
 public class EventDetailDto {
 	
-	private Long eventId;
+	private Integer eventId;
     private String name;
     private LocalDateTime openAt;
     private LocalDateTime closeAt;
@@ -17,11 +17,11 @@ public class EventDetailDto {
     public EventDetailDto() {
     }
 
-	public Long getEventId() {
+	public Integer getEventId() {
 		return eventId;
 	}
 
-	public void setEventId(Long eventId) {
+	public void setEventId(Integer eventId) {
 		this.eventId = eventId;
 	}
 

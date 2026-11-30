@@ -7,7 +7,7 @@ public class ApplyRequest {
 	private String studentId; // 학번
     private String name; // 이름
     private String phone; // 전화번호
-    private Long optionId; // 선택한 옵션 번호
+    private Integer optionId; // 선택한 옵션 번호
     private LocalDate pickupDate; // 선택한 수령일
 
     public ApplyRequest() {
@@ -37,11 +37,11 @@ public class ApplyRequest {
 		this.phone = phone;
 	}
 
-	public Long getOptionId() {
+	public Integer getOptionId() {
 		return optionId;
 	}
 
-	public void setOptionId(Long optionId) {
+	public void setOptionId(Integer optionId) {
 		this.optionId = optionId;
 	}
 

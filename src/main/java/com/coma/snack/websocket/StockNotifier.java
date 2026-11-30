@@ -17,7 +17,7 @@ public class StockNotifier {
     private ObjectMapper objectMapper;
 
     // 남은 수량이 바뀌었다고 모든 화면에 알리기
-    public void notifyStock(Long eventId, Long optionId, int remaining) {
+    public void notifyStock(Integer eventId, Integer optionId, int remaining) {
         StockMessage message = new StockMessage();
         message.setType("STOCK");
         message.setEventId(eventId);

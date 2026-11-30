@@ -36,7 +36,7 @@ public class ApplyService {
     private EventService eventService;
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public ApplyResponse apply(Long eventId, ApplyRequest req) {
+    public ApplyResponse apply(Integer eventId, ApplyRequest req) {
         // 1. 행사가 있는지
         EventDto event = eventDao.findById(eventId);
         if (event == null) {
@@ -70,7 +70,7 @@ public class ApplyService {
         }
 
         // 6. 저장
-        Long applicationId;
+        Integer applicationId;
         try {
             applicationId = applicationDao.insert(eventId, req);
         } catch (DuplicateKeyException e) {

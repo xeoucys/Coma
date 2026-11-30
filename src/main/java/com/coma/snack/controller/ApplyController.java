@@ -26,7 +26,7 @@ public class ApplyController {
 
     // 간식 신청 (event.html)
     @PostMapping("/events/{eventId}/applications")
-    public ApplyResponse apply(@PathVariable("eventId") Long eventId,
+    public ApplyResponse apply(@PathVariable("eventId") Integer eventId,
                                @RequestBody ApplyRequest req) {
     	// 입력값 검사: 빈 값이나 형식이 틀린 값이면 INVALID_INPUT
         if (req.getStudentId() == null || !req.getStudentId().matches("\\d{7}")) {

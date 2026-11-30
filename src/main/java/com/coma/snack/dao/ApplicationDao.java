@@ -15,8 +15,8 @@ import com.coma.snack.dto.ApplyRequest;
  * application 테이블 접근 (담당: 변연경)
  *
  * TODO (JdbcTemplate 사용)
- * - insert(Long eventId, ApplyRequest req): Long
- * - exists(Long eventId, String studentId): boolean
+ * - insert(Integer eventId, ApplyRequest req): Integer
+ * - exists(Integer eventId, String studentId): boolean
  */
 @Repository
 public class ApplicationDao {
@@ -28,7 +28,7 @@ public class ApplicationDao {
     }
 
     // 신청 저장 후, 새로 생긴 신청 번호(application_id) 반환
-    public Long insert(Long eventId, ApplyRequest req) {
+    public Integer insert(Integer eventId, ApplyRequest req) {
         String sql = "INSERT INTO application "
                 + "(event_id, option_id, student_id, name, phone, pickup_date) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
@@ -36,8 +36,8 @@ public class ApplicationDao {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbcTemplate.update(con -> {
             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setLong(1, eventId);
-            ps.setLong(2, req.getOptionId());
+            ps.setInt(1, eventId);
+            ps.setInt(2, req.getOptionId());
             ps.setString(3, req.getStudentId());
             ps.setString(4, req.getName());
             ps.setString(5, req.getPhone());
@@ -45,9 +45,9 @@ public class ApplicationDao {
             return ps;
         }, keyHolder);
 
-        return keyHolder.getKey().longValue();
+        return keyHolder.getKey().intValue();
     }
-    public boolean exists(Long eventId, String studentId) {
+    public boolean exists(Integer eventId, String studentId) {
         String sql = "SELECT COUNT(*) FROM application WHERE event_id = ? AND student_id = ?";
         Integer count = jdbcTemplate.queryForObject(sql, Integer.class, eventId, studentId);
         return count != null && count > 0;

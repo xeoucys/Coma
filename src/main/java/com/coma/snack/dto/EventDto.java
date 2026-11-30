@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 public class EventDto {
 	
-	private Long eventId;            // event_id
+	private Integer eventId;            // event_id
     private String name;             // name
     private LocalDateTime openAt;    // open_at
     private LocalDateTime closeAt;   // close_at
@@ -13,11 +13,11 @@ public class EventDto {
     public EventDto() {
     }
 
-	public Long getEventId() {
+	public Integer getEventId() {
 		return eventId;
 	}
 
-	public void setEventId(Long eventId) {
+	public void setEventId(Integer eventId) {
 		this.eventId = eventId;
 	}
 
