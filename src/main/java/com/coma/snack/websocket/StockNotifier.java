@@ -31,4 +31,18 @@ public class StockNotifier {
             e.printStackTrace();
         }
     }
+    
+    // 행사 마감 모든 화면에 알리기
+    public void notifyClosed(Integer eventId) {
+        StockMessage message = new StockMessage();
+        message.setType("CLOSED");
+        message.setEventId(eventId);
+        
+        try {
+            String json = objectMapper.writeValueAsString(message); //객체->JSON
+            stockWebSocketHandler.broadcast(json);
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+        }
+    }
 }
