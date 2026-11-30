@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.coma.snack.dao.EventDao;
 import com.coma.snack.dto.ApplyRequest;
@@ -137,5 +138,27 @@ class ApplyServiceTest {
         assertEquals(1, success.get());
         assertEquals(4, duplicate.get());
         assertEquals(9, getRemaining());   // 실패한 4번은 롤백되어 1만 줄어야 함
+    }
+    
+    // 납부자 확인 테스트
+    @Test
+    void 납부자가_아니면_NOT_MEMBER() {
+        ApplyException e = assertThrows(ApplyException.class,
+                () -> applyService.apply(EVENT_ID, makeRequest("9999999")));
+
+        assertEquals(ErrorCode.NOT_MEMBER, e.getErrorCode());
+        assertEquals(30, getRemaining());   // 정원 차감 전에 걸러져서 수량 그대로
+    }
+
+    @Test
+    void 학번은_있는데_이름이_다르면_INVALID_STUDENT() {
+        ApplyRequest req = makeRequest("9900000");
+        req.setName("다른이름");
+
+        ApplyException e = assertThrows(ApplyException.class,
+                () -> applyService.apply(EVENT_ID, req));
+
+        assertEquals(ErrorCode.INVALID_STUDENT, e.getErrorCode());
+        assertEquals(30, getRemaining());
     }
 }
