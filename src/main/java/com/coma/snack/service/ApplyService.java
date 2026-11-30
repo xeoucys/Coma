@@ -1,6 +1,7 @@
 package com.coma.snack.service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -12,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.coma.snack.dao.ApplicationDao;
 import com.coma.snack.dao.EventDao;
 import com.coma.snack.dao.OptionDao;
+import com.coma.snack.dto.ApplicationDto;
 import com.coma.snack.dto.ApplyRequest;
 import com.coma.snack.dto.ApplyResponse;
 import com.coma.snack.dto.EventDto;
@@ -103,5 +105,9 @@ public class ApplyService {
         OptionDto after = optionDao.findById(req.getOptionId());
         response.setRemaining(after.getRemaining());
         return response;
+    }
+    
+    public List<ApplicationDto> getMyApplications(String studentId, String name) {
+    	return applicationDao.findByStudent(studentId, name);
     }
 }
