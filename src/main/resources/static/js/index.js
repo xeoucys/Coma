@@ -199,3 +199,7 @@ window.addEventListener("socket-disconnected", event => {
     status.hidden = false;
 });
 connectWebSocket();
+
+document.getElementById("my-page").addEventListener("click", () => {
+    window.location.href = "my.html";
+});
