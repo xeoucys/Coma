@@ -4,16 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>신청 내역 조회</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/my.css">
 </head>
-<body>
+<body class="my-page">
     <!-- 신청 내역 조회 (2순위, 담당: 서유정) - 페이지 목록 기준 (와이어프레임에는 아직 없음) -->
     <main class="container">
         <h1>신청 내역 조회</h1>
         <!-- TODO: 학번, 이름 입력 → GET /api/applications?studentId=...&name=...
              신청한 행사, 옵션, 신청 시각, 수령일 표시 -->
-        <form id="my-form"></form>
-        <section id="my-list"></section>
+        <form id="my-form">
+        	<!-- 이름 -->
+            <section class="my-view">
+                <label for="student-id">
+                    학번 <span class="required">*</span>
+                </label>
+                <input type="text"
+                       id="my-id"
+                       name="studentId"
+                       placeholder="2566000"
+                       inputmode="numeric"
+                       pattern="[0-9]{7}"
+                       maxlength="7"
+                       required
+					   oninvalid="this.setCustomValidity('학번을 7자리 숫자로 입력해주세요.')"
+					   oninput="this.setCustomValidity('')"
+					   onblur="this.reportValidity()">
+            </section>
+            
+            <!-- 이름 -->
+            <section class="my-view">
+                <label for="student-name">
+                    이름 <span class="required">*</span>
+                </label>
+                <input type="text"
+                       id="my-name"
+                       name="name"
+                       placeholder="김이화"
+                       required
+					   oninvalid="this.setCustomValidity('이름을 입력해주세요')"
+					   oninput="this.setCustomValidity('')"
+					   onblur="this.reportValidity()">
+            </section>
+            
+            <!-- 등록 버튼 -->
+            <div class="view-area">
+                <button type="submit"
+                        id="view-button",
+                        disabled>
+                    조회하기
+                </button>
+                <p id="message" role="status"></p>
+            </div>
+        </form>
+        
+        <section class=my-cards hidden>
+        	<hr class="divier">        
+		
+			<h2>신청 내역</h2>
+			
+			<section id="my-list"></section>
+        
+        </section>
     </main>
 
     <script src="js/api.js"></script>
