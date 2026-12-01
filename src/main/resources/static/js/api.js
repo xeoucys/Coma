@@ -61,4 +61,18 @@ async function registerMember(request){
 	
 	return await response.json();
 }
+
+async function signIn(request){
+	const response = await fetch(`/api/admin/signup`,
+		{
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify(request)
+		}
+	);
+	
+	return await response.json();
+}
 // 요청·응답 형식: docs/design-server-api.md 4-2
