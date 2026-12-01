@@ -80,6 +80,13 @@ public class ApplyService {
             // 외래키 위반 -- 행사에 없는 수령일, member에 없는 학번
             throw new ApplyException(ErrorCode.INVALID_INPUT);
         }
+        
+        // 옵션 품절 시 행사 마감
+        boolean eventClosed = false;
+        if(optionDao.countAvailable(eventId) == 0) {
+        	eventDao.markClosed(eventId);
+        	eventClosed = true;
+        }
 
         // 7. 성공 응답
         ApplyResponse response = new ApplyResponse();
@@ -90,6 +97,7 @@ public class ApplyService {
         response.setOptionId(option.getOptionId());
         OptionDto after = optionDao.findById(req.getOptionId());
         response.setRemaining(after.getRemaining());
+        response.setEventClosed(eventClosed);
         return response;
     }
 }
