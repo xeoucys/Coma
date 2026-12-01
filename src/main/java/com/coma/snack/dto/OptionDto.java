@@ -2,11 +2,11 @@ package com.coma.snack.dto;
 
 public class OptionDto {
 	
-	private Integer optionId;   // option_id
-    private Integer eventId;    // event_id
-    private String name;     // name
-    private int capacity;    // capacity
-    private int remaining;   // remaining
+	private Integer optionId; // option_id
+    private Integer eventId; // event_id
+    private String name; // name
+    private int capacity; // capacity
+    private int remaining; // remaining
 
     public OptionDto() {
     }

@@ -1,6 +1,7 @@
 package com.coma.snack.service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -12,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.coma.snack.dao.ApplicationDao;
 import com.coma.snack.dao.EventDao;
 import com.coma.snack.dao.OptionDao;
+import com.coma.snack.dto.ApplicationDto;
 import com.coma.snack.dto.ApplyRequest;
 import com.coma.snack.dto.ApplyResponse;
 import com.coma.snack.dto.EventDto;
@@ -31,9 +33,13 @@ public class ApplyService {
 
     @Autowired
     private ApplicationDao applicationDao;
+    
+    @Autowired
+    private MenberDao memberDao;
 
     @Autowired
     private EventService eventService;
+    
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public ApplyResponse apply(Integer eventId, ApplyRequest req) {
@@ -57,19 +63,27 @@ public class ApplyService {
         if (status == EventStatus.CLOSED) {
             throw new ApplyException(ErrorCode.CLOSED);
         }
+        
+        // 4. 학생회비 납부자인지
+        if(!memberDao.exists(req.getStudentId())) {
+        	throw new ApplyException(ErrorCode.NOT_MEMBER);
+        }
+        if(!memberDao.exists(req.getStudentId(), req.getName())) {
+        	throw new ApplyException(ErrorCode.INVALID_STUDENT);
+        }
 
-        // 4. 이미 신청한 학생인지
+        // 5. 이미 신청한 학생인지
         if (applicationDao.exists(eventId, req.getStudentId())) {
             throw new ApplyException(ErrorCode.DUPLICATE);
         }
 
-        // 5. 정원 차감: 남은 수량이 있을 때만 1 줄어듦
+        // 6. 정원 차감: 남은 수량이 있을 때만 1 줄어듦
         int updated = optionDao.decreaseRemaining(req.getOptionId());
         if (updated == 0) {
             throw new ApplyException(ErrorCode.SOLD_OUT);
         }
 
-        // 6. 저장
+        // 7. 저장
         Integer applicationId;
         try {
             applicationId = applicationDao.insert(eventId, req);
@@ -88,7 +102,7 @@ public class ApplyService {
         	eventClosed = true;
         }
 
-        // 7. 성공 응답
+        // 8. 성공 응답
         ApplyResponse response = new ApplyResponse();
         response.setSuccess(true);
         response.setCode("SUCCESS");
@@ -99,5 +113,9 @@ public class ApplyService {
         response.setRemaining(after.getRemaining());
         response.setEventClosed(eventClosed);
         return response;
+    }
+    
+    public List<ApplicationDto> getMyApplications(String studentId, String name) {
+    	return applicationDao.findByStudent(studentId, name);
     }
 }
