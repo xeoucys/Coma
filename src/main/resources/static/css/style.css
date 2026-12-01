@@ -27,6 +27,20 @@ h1 {
     margin: 32px 0;
 }
 
+#my-page{
+	font-size: 14px;
+	text-align: right;
+	cursor: pointer;
+}
+
+#my-page:hover{
+	text-decoration: underline;
+}
+.divider {
+    border: 1px light black;
+    margin-bottom: 32px;
+}
+
 /* 행사 목록 */
 #event-list {
     display: flex;
