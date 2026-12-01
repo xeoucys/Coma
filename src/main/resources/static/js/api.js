@@ -28,5 +28,20 @@ async function apply(eventId, request){
 // 2순위 이후
 // - getMyApplications(studentId, name) → GET /api/applications
 // - 관리자 API (/api/admin/...)
-//
+
+//학생회비 납부자 등록
+async function registerMember(request){
+	const response = await fetch(`/api/admin/members`,
+		{
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify(request)
+			
+		}
+	);
+	
+	return await response.json();
+}
 // 요청·응답 형식: docs/design-server-api.md 4-2
