@@ -21,6 +21,7 @@ import com.coma.snack.dto.EventStatus;
 import com.coma.snack.dto.OptionDto;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
+import com.coma.snack.dao.MemberDao;
 
 @Service
 public class ApplyService {
@@ -35,7 +36,7 @@ public class ApplyService {
     private ApplicationDao applicationDao;
     
     @Autowired
-    private MenberDao memberDao;
+    private MemberDao memberDao;
 
     @Autowired
     private EventService eventService;
