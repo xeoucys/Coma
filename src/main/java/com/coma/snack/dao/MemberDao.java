@@ -1,10 +1,11 @@
 package com.coma.snack.dao;
 
-import java.util.ArrayList;
-import java.util.Map;
+import java.util.List;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+
+import com.coma.snack.dto.MemberDto;
 
 /**
  * member(납부자 명단) 테이블 접근 (담당: 변연경)
@@ -32,22 +33,15 @@ public class MemberDao {
         return count != null && count > 0;
     }
 
-    // 명단 여러 명 저장 (학번 -> 이름). 이미 있는 학번은 건너뛰고, 새로 추가된 인원 수를 반환
-    public int insertAll(Map<String, String> members) {
+    // 명단 여러 명 저장. 이미 있는 학번은 건너뜀
+    public void insertAll(List<MemberDto> members) {
         if (members == null || members.isEmpty()) {
-            return 0;
+            return;
         }
-        int before = countAll();
         String sql = "INSERT IGNORE INTO member (student_id, name) VALUES (?, ?)";
-        jdbcTemplate.batchUpdate(sql, new ArrayList<>(members.entrySet()), 100, (ps, e) -> {
-            ps.setString(1, e.getKey());
-            ps.setString(2, e.getValue());
+        jdbcTemplate.batchUpdate(sql, members, 100, (ps, m) -> {
+            ps.setString(1, m.getStudentId());
+            ps.setString(2, m.getName());
         });
-        return countAll() - before;
-    }
-
-    private int countAll() {
-        Integer count = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM member", Integer.class);
-        return count == null ? 0 : count;
     }
 }
