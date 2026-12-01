@@ -46,7 +46,7 @@ class ApplyServiceTest {
                 + "close_at = '2099-12-31 23:59:59', closed = false WHERE event_id = ?", EVENT_ID);
         for (int i = 0; i < 10; i++) {
             jdbcTemplate.update("INSERT IGNORE INTO member (student_id, name) VALUES (?, ?)",
-                    "990000" + i, "테스트" + i);
+                    "990000" + i, "테스트");
         }
         pickupDate = eventDao.findPickupDates(EVENT_ID).get(0);
 

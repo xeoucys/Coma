@@ -23,8 +23,19 @@ public class StockNotifier {
         message.setEventId(eventId);
         message.setOptionId(optionId);
         message.setRemaining(remaining);
-
-        try {
+        send(message);
+    }
+    
+    // 행사 마감 모든 화면에 알리기
+    public void notifyClosed(Integer eventId) {
+        StockMessage message = new StockMessage();
+        message.setType("CLOSED");
+        message.setEventId(eventId);
+        send(message);
+    }
+    
+    private void send(StockMessage message) {
+    	try {
             String json = objectMapper.writeValueAsString(message); //객체->JSON
             stockWebSocketHandler.broadcast(json);
         } catch (JsonProcessingException e) {

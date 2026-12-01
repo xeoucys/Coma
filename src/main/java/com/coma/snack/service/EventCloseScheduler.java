@@ -1,0 +1,34 @@
+package com.coma.snack.service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+import com.coma.snack.dao.EventDao;
+import com.coma.snack.dto.EventDto;
+import com.coma.snack.websocket.StockNotifier;
+
+@Component
+public class EventCloseScheduler {
+	
+	@Autowired
+	private EventDao eventDao;
+	
+	@Autowired
+	private StockNotifier stockNotifier;
+	
+	// 마감 시각이 지났는데 닫히지 않은 행사를 찾아 마감 처리 + 화면에 CLOSED 알림
+	@Scheduled(fixedRate = 10000)
+	public void closeExpiredEvents() {
+		List<EventDto> events = eventDao.findExpiredOpenEvents(LocalDateTime.now());
+		
+		for(EventDto event : events) {
+			eventDao.markClosed(event.getEventId());
+			stockNotifier.notifyClosed(event.getEventId());
+		}
+	}
+
+}

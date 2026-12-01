@@ -3,7 +3,6 @@ USE coma_db;
 INSERT INTO event (event_id, name, open_at, close_at, closed)
 VALUES (1, '테스트 행사', '2026-11-20 00:00:00', '2026-12-31 23:59:59', FALSE);
 
--- remaining은 생성 시 capacity와 같게
 INSERT INTO event_option (option_id, event_id, name, capacity, remaining)
 VALUES (1, 1, '옵션A', 30, 30),
        (2, 1, '옵션B', 20, 20);
@@ -16,3 +15,25 @@ INSERT INTO member (student_id, name)
 VALUES ('2312345', '홍길동'),
        ('2312346', '김철수'),
        ('2312347', '이영희');
+       
+ -- [납부자 검증] 2399999는 member에 일부러 넣지 않은 미납 학번 (명단에 없음 → 안내 메시지 확인용)
+
+-- [자동 마감: 품절] 옵션 1개, 남은 수량 1 → 한 명이 신청하면 모든 옵션이 품절
+INSERT INTO event (event_id, name, open_at, close_at, closed)
+VALUES (2, '자동 마감 테스트(품절)', '2026-11-20 00:00:00', '2026-12-31 23:59:59', FALSE);
+
+INSERT INTO event_option (option_id, event_id, name, capacity, remaining)
+VALUES (3, 2, '마지막 1개', 1, 1);
+
+INSERT INTO event_pickup_date (event_id, pickup_date)
+VALUES (2, '2026-12-10');
+
+-- [자동 마감: 스케줄러] 마감 시각이 실행 5분 뒤인 행사
+INSERT INTO event (event_id, name, open_at, close_at, closed)
+VALUES (3, '자동 마감 테스트(시간)', '2026-11-20 00:00:00', NOW() + INTERVAL 5 MINUTE, FALSE);
+
+INSERT INTO event_option (option_id, event_id, name, capacity, remaining)
+VALUES (4, 3, '마감 임박 옵션', 10, 10);
+
+INSERT INTO event_pickup_date (event_id, pickup_date)
+VALUES (3, '2026-12-10');      

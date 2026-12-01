@@ -1,12 +1,17 @@
 package com.coma.snack.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.coma.snack.dto.ApplicationDto;
 import com.coma.snack.dto.ApplyRequest;
 import com.coma.snack.dto.ApplyResponse;
 import com.coma.snack.exception.ApplyException;
@@ -45,6 +50,21 @@ public class ApplyController {
 
         // 신청이 commit된 뒤에 남은 수량 알림
         stockNotifier.notifyStock(eventId, response.getOptionId(), response.getRemaining());
+        if(response.isEventClosed()) {
+        	stockNotifier.notifyClosed(eventId);
+        }
         return response;
+    }
+    
+    // 명단 확인
+    @GetMapping("/applications")
+    public List<ApplicationDto> getMyApplications(@RequestParam("studentId") String studentId, @RequestParam("name") String name) {
+    	if(!studentId.matches("\\d{7}")) {
+    		throw new ApplyException(ErrorCode.INVALID_INPUT);
+    	}
+    	if(name.isBlank()) {
+    		throw new ApplyException(ErrorCode.INVALID_INPUT);
+    	}
+    	return applyService.getMyApplications(studentId, name);
     }
 }
