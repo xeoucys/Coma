@@ -33,11 +33,13 @@
                 <input type="text"
                        id="student-id"
                        name="studentId"
-                       placeholder="내 답변"
+                       placeholder="2566000"
                        inputmode="numeric"
                        pattern="[0-9]{7}"
                        maxlength="7"
-                       required>
+                       required
+					   oninvalid="this.setCustomValidity('학번을 7자리 숫자로 입력해주세요.')"
+					   oninput="this.setCustomValidity('')">
             </section>
 
             <!-- 이름 -->
@@ -48,8 +50,10 @@
                 <input type="text"
                        id="student-name"
                        name="name"
-                       placeholder="내 답변"
-                       required>
+                       placeholder="김이화"
+                       required
+					   oninvalid="this.setCustomValidity('이름을 입력해주세요')"
+					   oninput="this.setCustomValidity('')">
             </section>
 
             <!-- 전화번호 -->
@@ -60,8 +64,11 @@
                 <input type="tel"
                        id="phone"
                        name="phone"
+					   pattern="[0-9]{3}-[0-9]{4}-[0-9]{4}"
                        placeholder="010-0000-0000"
-                       required>
+                       required
+					   oninvalid="this.setCustomValidity('전화번호를 000-0000-0000 형식으로 입력해주세요')"
+					   oninput="this.setCustomValidity('')">
             </section>
 
             <!-- 간식 옵션 -->

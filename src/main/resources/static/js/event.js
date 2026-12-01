@@ -224,52 +224,24 @@ async function handleSubmit(event) {
     if (isSubmitting || applyButton.disabled) {
         return;
     }
+	
+	// 사용자 입력값 가져오기
+	    const studentId =
+	        document.getElementById("student-id").value.trim();
 
-    const studentId =
-        document.getElementById("student-id").value.trim();
+	    const name =
+	        document.getElementById("student-name").value.trim();
 
-    const name =
-        document.getElementById("student-name").value.trim();
+	    const phone =
+	        document.getElementById("phone").value.trim();
 
-    const phone =
-        document.getElementById("phone").value.trim();
+	    const selectedOption = document.querySelector(
+	        'input[name="optionId"]:checked:not(:disabled)'
+	    );
 
-    const selectedOption = document.querySelector(
-        'input[name="optionId"]:checked'
-    );
-
-    const selectedDate = document.querySelector(
-        'input[name="pickupDate"]:checked'
-    );
-    if (!/^[0-9]{7}$/.test(studentId)) {
-        showPopup("학번을 7자리 숫자로 입력해주세요.");
-        return;
-    }
-
-    if (!name) {
-        showPopup("이름을 입력해주세요.");
-        return;
-    }
-
-    if (!/^010-?[0-9]{4}-?[0-9]{4}$/.test(phone)) {
-        showPopup("전화번호를 올바르게 입력해주세요.");
-        return;
-    }
-
-    if (!selectedOption) {
-        showPopup("간식 옵션을 선택해주세요.");
-        return;
-    }
-
-    if (selectedOption.disabled) {
-        showPopup("품절된 옵션은 신청할 수 없습니다.");
-        return;
-    }
-
-    if (!selectedDate) {
-        showPopup("수령일을 선택해주세요.");
-        return;
-    }
+	    const selectedDate = document.querySelector(
+	        'input[name="pickupDate"]:checked'
+	    );
 
     const request = {
         studentId: studentId,
@@ -288,32 +260,14 @@ async function handleSubmit(event) {
         const result = await apply(eventId, request);
 
         if (result.success) {
-            if (result.optionId != null &&
-                typeof result.remaining === "number") {
-
-                updateOptionStock(
-                    result.optionId,
-                    result.remaining
-                );
-            }
-            showPopup(
-                result.message || "간식 신청이 완료되었습니다."
-            );
-
-        } else {
-            showPopup(
-                result.message || "간식 신청에 실패했습니다."
-            );
-        }
-        if (result.eventClosed === true) {
-            isClosed = true;
-        }
+			updateOptionStock(result.optionId, result.remaining);
+		}
+		
+		showPopup(result.message);
+		
     } catch (error) {
         console.error(error);
-        showPopup(
-            "서버와 통신하는 중 오류가 발생했습니다. " +
-            "신청 내역을 확인한 후 다시 시도해주세요."
-        );
+        showPopup(error.message);
 
     } finally {
         isSubmitting = false;
