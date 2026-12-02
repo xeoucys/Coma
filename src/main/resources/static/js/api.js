@@ -93,6 +93,16 @@ async function adminLogin(request){
 
 //로그아웃
 async function adminLogout(){
+	const response = await fetch(`/api/admin/logout`,
+		{
+			method: "POST",
+			headers:{
+				"Content-Type": "application/json"
+			},
+			bodybody: JSON.stringify(request)
+		}
+	);
 	
+	return await response.json();
 }
 	// 요청·응답 형식: docs/design-server-api.md 4-2
