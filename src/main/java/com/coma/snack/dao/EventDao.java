@@ -7,14 +7,15 @@
  * - findPickupDates(Integer eventId): List<LocalDate>
  */
 package com.coma.snack.dao;
+import java.sql.Timestamp;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
-// import ...dto.EventDto;  (Alt+Enter로 자동 import)
 
 import com.coma.snack.dto.EventDto;
 
@@ -49,5 +50,16 @@ public class EventDao {
                         + "WHERE event_id = ? ORDER BY pickup_date",
                 (rs, rowNum) -> rs.getDate("pickup_date").toLocalDate(),
                 eventId);
+    }
+    
+    public int markClosed(Integer eventId) {
+        String sql = "UPDATE event SET closed = TRUE WHERE event_id = ? AND closed = FALSE";
+        return jdbcTemplate.update(sql, eventId);
+    }
+    
+    public List<EventDto> findExpiredOpenEvents(LocalDateTime now) {
+        return jdbcTemplate.query(
+                SELECT_EVENT + "WHERE closed = FALSE AND close_at <= ? ORDER BY close_at",
+                EVENT_MAPPER, Timestamp.valueOf(now));
     }
 }

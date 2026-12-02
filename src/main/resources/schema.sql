@@ -54,6 +54,6 @@ CREATE TABLE application (
   UNIQUE KEY uk_application_student_event (student_id, event_id),
   FOREIGN KEY (event_id) REFERENCES event (event_id) ON DELETE CASCADE,
   FOREIGN KEY (option_id, event_id) REFERENCES event_option (option_id, event_id) ON DELETE CASCADE,
-  FOREIGN KEY (student_id) REFERENCES member (student_id) ON DELETE CASCADE,
+  FOREIGN KEY (student_id) REFERENCES member (student_id) ON DELETE RESTRICT,
   FOREIGN KEY (event_id, pickup_date) REFERENCES event_pickup_date (event_id, pickup_date) ON DELETE CASCADE
 );

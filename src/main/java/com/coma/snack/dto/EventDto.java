@@ -4,11 +4,11 @@ import java.time.LocalDateTime;
 
 public class EventDto {
 	
-	private Integer eventId;            // event_id
-    private String name;             // name
-    private LocalDateTime openAt;    // open_at
-    private LocalDateTime closeAt;   // close_at
-    private boolean closed;          // closed
+	private Integer eventId;
+    private String name;
+    private LocalDateTime openAt;
+    private LocalDateTime closeAt;
+    private boolean closed;
 
     public EventDto() {
     }

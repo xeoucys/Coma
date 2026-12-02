@@ -52,4 +52,10 @@ public class OptionDao {
      return jdbcTemplate.update(sql, optionId);
  }
  
+ public int countAvailable(Integer eventId) {
+     String sql = "SELECT COUNT(*) FROM event_option WHERE event_id = ? AND remaining > 0";
+     Integer count = jdbcTemplate.queryForObject(sql, Integer.class, eventId);
+     return count == null ? 0 : count;
+ }
+ 
 }
