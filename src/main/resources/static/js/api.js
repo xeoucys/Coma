@@ -42,9 +42,8 @@ async function getMyApplications(studentId, name) {
 
     return await response.json();
 }
-// 2순위 이후
-// - getMyApplications(studentId, name) → GET /api/applications
-// - 관리자 API (/api/admin/...)
+
+//관리자 API (/api/admin/...)
 
 //학생회비 납부자 등록
 async function registerMember(request){
@@ -62,7 +61,8 @@ async function registerMember(request){
 	return await response.json();
 }
 
-async function signIn(request){
+//회원가입
+async function adminSignup(request){
 	const response = await fetch(`/api/admin/signup`,
 		{
 			method: "POST",
@@ -75,4 +75,24 @@ async function signIn(request){
 	
 	return await response.json();
 }
-// 요청·응답 형식: docs/design-server-api.md 4-2
+
+//로그인
+async function adminLogin(request){
+	const response = await fetch(`/api/admin/login`,
+		{
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify(request)
+		}
+	);
+	
+	return await response.json();
+}
+
+//로그아웃
+async function adminLogout(){
+	
+}
+	// 요청·응답 형식: docs/design-server-api.md 4-2
