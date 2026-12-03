@@ -130,7 +130,10 @@ public class AdminController {
     
     @PatchMapping("/applications/{applicationId}/paid")
     public ApplyResponse updatePaid(@PathVariable("applicationId") Integer applicationId, @RequestBody PaidRequest req) {
-    	adminService.updatePaid(applicationId, req.isPaid());
+    	if(req.getPaid() == null) {
+    		throw new ApplyException(ErrorCode.INVALID_INPUT);
+    	}
+    	adminService.updatePaid(applicationId, req.getPaid());
     	return success("입금 여부가 변경되었습니다.");
     }
     

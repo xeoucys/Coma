@@ -8,11 +8,11 @@ public class PaidRequest {
     	
     }
 
-	public boolean isPaid() {
+	public Boolean getPaid() {
 		return paid;
 	}
 
-	public void setPaid(Boolean paid) {
+	public void getPaid(Boolean paid) {
 		this.paid = paid;
 	}
 
