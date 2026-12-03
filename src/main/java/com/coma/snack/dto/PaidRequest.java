@@ -8,7 +8,7 @@ public class PaidRequest {
     	
     }
 
-	public boolean getPaid() {
+	public boolean isPaid() {
 		return paid;
 	}
 

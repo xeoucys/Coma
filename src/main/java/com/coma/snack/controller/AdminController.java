@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -22,6 +23,7 @@ import com.coma.snack.dto.ApplicationDto;
 import com.coma.snack.dto.ApplyResponse;
 import com.coma.snack.dto.EventDetailDto;
 import com.coma.snack.dto.MemberDto;
+import com.coma.snack.dto.PaidRequest;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
 import com.coma.snack.service.AdminService;
@@ -124,6 +126,12 @@ public class AdminController {
         headers.setContentType(new MediaType("text", "csv", StandardCharsets.UTF_8));
         headers.add(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment().filename(fileName, StandardCharsets.UTF_8).build().toString());
         return new ResponseEntity<>(body, headers, HttpStatus.OK);
+    }
+    
+    @PatchMapping("/applications/{applicationId}/paid")
+    public ApplyResponse updatePaid(@PathVariable("applicationId") Integer applicationId, @RequestBody PaidRequest req) {
+    	adminService.updatePaid(applicationId, req.isPaid());
+    	return success("입금 여부가 변경되었습니다.");
     }
     
 }
