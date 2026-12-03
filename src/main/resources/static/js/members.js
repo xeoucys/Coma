@@ -2,6 +2,7 @@ const params = new URLSearchParams(window.location.search);
 const uploadForm = document.getElementById("members-form");
 const uploadButton = document.getElementById("upload-button");
 const message = document.getElementById("message");
+const logoutButton = document.getElementById("logout-button");
 
 let isSubmitting = false;
 
@@ -78,9 +79,21 @@ function showPopup(text){
 	alert(text);	
 }
 
+// 로그아웃 처리
+async function logout() {
+    try {
+        await adminLogout();
+        window.location.replace("login.html");
+    } catch (error) {
+        console.error(error);
+        alert(error.message);
+    }
+}
+
 //등록 버튼 및 입력 이벤트 연결
 uploadForm.addEventListener("submit", handleSubmit);
 uploadForm.addEventListener("input", updateRegisterButton);
+logoutButton.addEventListener("click", logout);
 
 //페이지 실행 시 초기화
 updateRegisterButton();

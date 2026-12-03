@@ -30,20 +30,24 @@ body.applicants-page {
 /* 행사 제목 영역 */
 .applicants-page .top-margin {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     height: 100px;
     
     justify-content: flex-end;
     align-items: flex-end;
     padding: 10px;
+    margin-bottom: 32px;
+    
     border-bottom: 1px solid #333;
 }
 
 /* 행사 목록 */
-#event-list {
+#admin-event-list {
     display: flex;
     flex-direction: column;
     gap: 16px;
+	margin: 0 auto;
+	align-items: center;
 }
 
 /* 행사 카드 */
@@ -75,12 +79,28 @@ body.applicants-page {
     margin: 8px 0;
 }
 
+/* 카드 하단 영역 */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
+
 /* 행사 상태 */
 .event-status {
-	position: absolute;
-	right: 16px;
-	bottom: 12px;
-	margin: 0;
+    position: static;
+    margin: 0;
+}
+
+/* 행사 삭제 버튼 */
+.delete-button {
+    background: none;
+    border: none;
+    color: red;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
 }
 
 .event-status.OPEN {
@@ -105,4 +125,14 @@ body.applicants-page {
     color: red;
     font-size: 14px;
     text-align: center;
+}
+
+#logout-button{
+	background: transparent;
+	border: transparent;
+}
+
+#link-button{
+	background: transparent;
+	border: transparent;
 }
