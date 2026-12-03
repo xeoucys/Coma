@@ -1,0 +1,108 @@
+body.applicants-page {
+    margin: 0;
+    padding: 0;
+    background-color: #f2f2f2;
+    font-family: "Noto Sans KR", Arial, sans-serif;
+    color: #222;
+}
+
+.applicants-page * {
+    box-sizing: border-box;
+}
+
+/* 전체 신청 화면 */
+.applicants-page .container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+
+    margin: 0 auto;
+    padding: 0;
+
+    background-color: #ffffff;
+    border-radius: 0;
+    box-shadow: none;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* 행사 제목 영역 */
+.applicants-page .top-margin {
+    display: flex;
+    flex-direction: column;
+    height: 100px;
+    
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 10px;
+    border-bottom: 1px solid #333;
+}
+
+/* 행사 목록 */
+#event-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 행사 카드 */
+.event-card {
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+	position: relative;
+	overflow: hidden;
+}
+
+.event-card:hover {
+    border-color: #80a8e8;
+}
+
+/* 행사 이름 */
+.event-card h2 {
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+/* 행사 정보 */
+.event-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+/* 행사 상태 */
+.event-status {
+	position: absolute;
+	right: 16px;
+	bottom: 12px;
+	margin: 0;
+}
+
+.event-status.OPEN {
+    color: #16803c;
+}
+
+.event-status.UPCOMING {
+    color: #b76b00;
+}
+
+.event-status.CLOSED {
+    color: #777;
+}
+
+.sold-out {
+    color: #e53935;
+    font-weight: bold;
+}
+
+/* 서버 연결 끊김 안내 */
+#connection-status {
+    color: red;
+    font-size: 14px;
+    text-align: center;
+}
