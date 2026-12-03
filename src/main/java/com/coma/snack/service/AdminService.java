@@ -14,6 +14,7 @@ import com.coma.snack.dao.AdminDao;
 import com.coma.snack.dao.MemberDao;
 import com.coma.snack.dto.AdminSignupRequest;
 import com.coma.snack.dto.MemberDto;
+import com.coma.snack.dto.AdminDto;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
 
@@ -55,6 +56,13 @@ public class AdminService {
     	
     }
     
+    // 관리자 로그인
+    public boolean login(String loginId, String password) {
+    	AdminDto admin = adminDao.findByLoginId(loginId);
+    	if(admin == null) return false;
+    	return admin.getPasswordHash().equals(hash(password));
+    }
+    
     // 비밀번호 to SHA-256 해시
     private String hash(String password) {
     	 try {
@@ -70,4 +78,5 @@ public class AdminService {
              throw new IllegalStateException("SHA-256 알고리즘을 찾을 수 없습니다.", e);
          }
     }
+    
 }
