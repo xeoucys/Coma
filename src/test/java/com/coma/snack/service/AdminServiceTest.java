@@ -171,4 +171,37 @@ class AdminServiceTest {
         assertTrue(csv.contains(STUDENT_ID + ",테스트,010-0000-0000,"));
         assertTrue(csv.contains("옵션,신청 수"));
     }
+    
+    @Test
+    void 진행_중인_행사를_삭제하면_신청_내역도_삭제() {
+        // 삭제용 행사 만들기 (진행 중) → 옵션 1개, 수령일 1개, 신청 1건
+        jdbcTemplate.update("INSERT INTO event (name, open_at, close_at, closed) "
+                + "VALUES (?, '2026-01-01 00:00:00', '2099-12-31 23:59:59', false)", TEST_EVENT_NAME);
+        Integer eventId = jdbcTemplate.queryForObject("SELECT MAX(event_id) FROM event", Integer.class);
+
+        jdbcTemplate.update("INSERT INTO event_option (event_id, name, capacity, remaining) "
+                + "VALUES (?, '삭제 테스트 옵션', 5, 5)", eventId);
+        Integer optionId = jdbcTemplate.queryForObject("SELECT MAX(option_id) FROM event_option", Integer.class);
+
+        LocalDate pickupDate = LocalDate.of(2026, 12, 31);
+        jdbcTemplate.update("INSERT INTO event_pickup_date (event_id, pickup_date) VALUES (?, ?)", eventId, pickupDate);
+
+        applyOnce(eventId, optionId, pickupDate);
+
+        eventService.deleteEvent(eventId);
+
+        assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM event WHERE event_id = ?", Integer.class, eventId));
+        assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM event_option WHERE event_id = ?", Integer.class, eventId));
+        assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM application WHERE event_id = ?", Integer.class, eventId));
+    }
+
+    @Test
+    void 없는_행사를_삭제하면_EVENT_NOT_FOUND() {
+        ApplyException e = assertThrows(ApplyException.class,
+                () -> eventService.deleteEvent(999999));
+        assertEquals(ErrorCode.EVENT_NOT_FOUND, e.getErrorCode());
+    }
 }
