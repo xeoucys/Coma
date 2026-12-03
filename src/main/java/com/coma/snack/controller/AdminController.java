@@ -73,6 +73,13 @@ public class AdminController {
     	return success("로그인되었습니다.");
     }
     
+    // 관리자 로그아웃
+    @PostMapping("/logout")
+    public ApplyResponse logout(HttpSession session) {
+    	session.invalidate();
+    	return success("로그아웃되었습니다.");
+    }
+    
     // 성공 응답
     private ApplyResponse success(String message) {
     	ApplyResponse response = new ApplyResponse();
