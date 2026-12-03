@@ -13,8 +13,11 @@ import org.springframework.stereotype.Service;
 import com.coma.snack.dao.AdminDao;
 import com.coma.snack.dao.MemberDao;
 import com.coma.snack.dto.AdminSignupRequest;
+import com.coma.snack.dao.ApplicationDao;
 import com.coma.snack.dto.MemberDto;
 import com.coma.snack.dto.AdminDto;
+import com.coma.snack.dto.ApplicationDto;
+import com.coma.snack.dto.SummaryDto;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
 
@@ -26,6 +29,9 @@ public class AdminService {
     
     @Autowired
     private AdminDao adminDao;
+    
+    @Autowired
+    private ApplicationDao applicationDao;
 
     @Value("${admin.signup-code}")
     private String signupCode;
@@ -79,4 +85,13 @@ public class AdminService {
          }
     }
     
+    // 행사 신청자 명단 조회
+    public List<ApplicationDto> getApplications(Integer eventId) {
+    	return applicationDao.findByEvent(eventId);
+    }
+    
+    // 행사 옵션별 신청 수량 조회
+    public List<SummaryDto> getSummary(Integer eventId) {
+    	return applicationDao.countByOption(eventId);
+    }
 }
