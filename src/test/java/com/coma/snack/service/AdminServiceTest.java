@@ -130,4 +130,45 @@ class AdminServiceTest {
         assertEquals(64, hash.length());   // SHA-256 = 16진수 64자리
         assertNotEquals("pw1234", hash);   // 원래 비밀번호가 그대로 저장되면 안 됨
     }
+    
+    // 명단에서 신청 번호로 1건 찾기
+    private ApplicationDto findApplication(List<ApplicationDto> list, Integer applicationId) {
+        for (ApplicationDto application : list) {
+            if (application.getApplicationId().equals(applicationId)) {
+                return application;
+            }
+        }
+        return null;
+    }
+
+    @Test
+    void 입금_여부를_바꾸면_명단에_반영() {
+        LocalDate pickupDate = eventDao.findPickupDates(EVENT_ID).get(0);
+        Integer applicationId = applyOnce(EVENT_ID, OPTION_ID, pickupDate);
+
+        adminService.updatePaid(applicationId, true);
+        assertTrue(findApplication(adminService.getApplications(EVENT_ID), applicationId).isPaid());
+
+        adminService.updatePaid(applicationId, false);
+        assertFalse(findApplication(adminService.getApplications(EVENT_ID), applicationId).isPaid());
+    }
+
+    @Test
+    void 없는_신청의_입금_여부를_바꾸면_INVALID_INPUT() {
+        ApplyException e = assertThrows(ApplyException.class,
+                () -> adminService.updatePaid(999999, true));
+        assertEquals(ErrorCode.INVALID_INPUT, e.getErrorCode());
+    }
+
+    @Test
+    void CSV에_명단과_집계가_들어감() {
+        LocalDate pickupDate = eventDao.findPickupDates(EVENT_ID).get(0);
+        applyOnce(EVENT_ID, OPTION_ID, pickupDate);
+
+        String csv = adminService.toCsv(EVENT_ID);
+
+        assertTrue(csv.startsWith("학번,이름,전화번호,옵션,수령일,신청 시각,간식 수령 여부"));
+        assertTrue(csv.contains(STUDENT_ID + ",테스트,010-0000-0000,"));
+        assertTrue(csv.contains("옵션,신청 수"));
+    }
 }
