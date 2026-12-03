@@ -3,6 +3,7 @@ package com.coma.snack.service;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,6 +33,9 @@ public class AdminService {
     
     @Autowired
     private ApplicationDao applicationDao;
+    
+    // 신청 시각 형식 지정 (0000-00-00 00:00)
+    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     @Value("${admin.signup-code}")
     private String signupCode;
@@ -93,5 +97,44 @@ public class AdminService {
     // 행사 옵션별 신청 수량 조회
     public List<SummaryDto> getSummary(Integer eventId) {
     	return applicationDao.countByOption(eventId);
+    }
+    
+    // 신청자 명단, 옵션별 집계 조회 -> CSV 문자열
+    public String toCsv(Integer eventId) {
+    	StringBuilder sb = new StringBuilder();
+    	
+    	// 신청자 명단
+    	sb.append("학번,이름,전화번호,옵션,수령일,신청 시각,간식 수령 여부\n");
+    	for(ApplicationDto app : getApplications(eventId)) {
+    		sb.append(csv(app.getStudentId())).append(',');
+            sb.append(csv(app.getName())).append(',');
+            sb.append(csv(app.getPhone())).append(',');
+            sb.append(csv(app.getOptionName())).append(',');
+            sb.append(app.getPickupDate()).append(',');
+            sb.append(app.getAppliedAt().format(TIME_FORMAT)).append(',');
+            sb.append('\n');
+    	}
+    	
+    	sb.append('\n');
+    	
+    	// 옵션별 집계 수량
+    	sb.append("옵션,신청 수\n");
+    	for (SummaryDto summ : getSummary(eventId)) {
+    		sb.append(csv(summ.getOptionName())).append(',');
+    		sb.append(summ.getCount()).append(',');
+    	}
+    	
+    	return sb.toString();    	
+    }
+    
+    // CSV 칸 하나
+    private String csv(String value) {
+    	if (value == null) {
+    		return "";
+    	}
+    	if (value.contains(",") || value.contains("\"") || value.contains("\n")) {
+    		return  "\"" + value.replace("\"", "\"\"") + "\"";
+    	}
+    	return value;
     }
 }
