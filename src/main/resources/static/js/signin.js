@@ -1,9 +1,5 @@
-console.log("signin.js 실행 시작");
-
 const uploadForm = document.getElementById("signin-form");
 const message = document.getElementById("message");
-
-console.log(uploadForm);
 
 //회원가입
 async function signIn(event){
@@ -51,4 +47,3 @@ function showPopup(text){
 }
 
 uploadForm.addEventListener("submit", signIn);
-console.log("이벤트 연결 완료");
