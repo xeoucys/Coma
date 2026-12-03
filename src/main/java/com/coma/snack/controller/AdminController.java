@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.coma.snack.dto.AdminLoginRequest;
 import com.coma.snack.dto.AdminSignupRequest;
+import com.coma.snack.dto.ApplicationDto;
 import com.coma.snack.dto.ApplyResponse;
 import com.coma.snack.dto.EventDetailDto;
 import com.coma.snack.dto.MemberDto;
@@ -101,6 +102,14 @@ public class AdminController {
     	return response;
     }
     
+    // 신청자 명단 (applicants.html)
+    @GetMapping("/events/{eventId}/applications")
+    public List<ApplicationDto> getApplications(@PathVariable("eventId") Integer eventId) {
+    	eventService.getEventDetail(eventId);
+    	return adminService.getApplications(eventId);
+    }
+    
+    
     // CSV 다운로드 (applications.html)
     @GetMapping("events/{eventId}/appplications.csv")
     public ResponseEntity<byte[]> downloadCsv(@PathVariable("eventId") Integer eventId) {
@@ -116,4 +125,5 @@ public class AdminController {
         headers.add(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment().filename(fileName, StandardCharsets.UTF_8).build().toString());
         return new ResponseEntity<>(body, headers, HttpStatus.OK);
     }
+    
 }
