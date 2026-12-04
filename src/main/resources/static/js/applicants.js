@@ -227,7 +227,6 @@ async function logout() {
 
 
 // 행사 상세 화면 표시
-// 행사 상세 화면 표시
 function showEventDetail(event) {
     eventListSection.hidden = true;
     eventDetailSection.hidden = false;
