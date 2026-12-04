@@ -62,4 +62,12 @@ public class EventDao {
                 SELECT_EVENT + "WHERE closed = FALSE AND close_at <= ? ORDER BY close_at",
                 EVENT_MAPPER, Timestamp.valueOf(now));
     }
+    
+ // 행사 삭제 (관리자 화면). 옵션, 수령일, 신청 내역은 ON DELETE CASCADE로 함께 삭제
+    // 반환: 지운 행 수 (0이면 없는 행사)
+    public int delete(Integer eventId) {
+        String sql = "DELETE FROM event WHERE event_id = ?";
+        return jdbcTemplate.update(sql, eventId);
+    }
+    
 }
