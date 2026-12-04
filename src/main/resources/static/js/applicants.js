@@ -1,5 +1,8 @@
 const logoutButton = document.getElementById("logout-button");
 const linkButton = document.getElementById("link-button");
+const eventListSection = document.getElementById("event-list-section");
+const eventDetailSection = document.getElementById("event-detail-section");
+const backButton = document.getElementById("back-button");
 
 const mockEvents = [
     {
@@ -107,9 +110,8 @@ function createEventCard(event) {
 	card.appendChild(footer);
 	
 	card.addEventListener("click", () => {
-		
-		window.location.href = `event.html?eventId=${encodeURIComponent(event.eventId)}`;
-	})
+		showEventDetail(event);
+	});
 	
     return card;
 }
@@ -213,9 +215,39 @@ async function logout() {
     }
 }
 
+
+// 행사 상세 화면 표시
+// 행사 상세 화면 표시
+function showEventDetail(event) {
+    eventListSection.hidden = true;
+    eventDetailSection.hidden = false;
+
+    document.getElementById("event-name").textContent =
+        event.name;
+
+    document.getElementById("csv-download").href =
+        `/api/admin/events/${event.eventId}/applications.csv`;
+
+    renderOptionSummary(event);
+
+    document.getElementById("applicant-list").replaceChildren();
+
+    window.scrollTo(0, 0);
+}
+
+// 행사 목록 화면 표시
+function showEventList() {
+    eventListSection.hidden = false;
+    eventDetailSection.hidden = true;
+
+    window.scrollTo(0, 0);
+}
+
 // 로그아웃 버튼 클릭 이벤트 연결
 logoutButton.addEventListener("click", logout);
 linkButton.addEventListener("click", () =>{
 	window.location.href = "event-management.html";
 });
 connectWebSocket();
+
+backButton.addEventListener("click", showEventList);
