@@ -49,7 +49,7 @@ class AdminServiceTest {
     private static final Integer EVENT_ID = 1;
     private static final Integer OPTION_ID = 1;
     private static final String STUDENT_ID = "9900100";
-    private static final String TEST_EVENT_NAME = "삭제 테스트 행사";
+    private static final String TEST_EVENT_NAME = "JUnit 삭제 테스트 행사";
 
     // 테스트마다 실행 전: 행사 1을 신청 기간으로, 수량 채우기, 테스트 학생 등록
     @BeforeEach
