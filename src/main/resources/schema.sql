@@ -10,7 +10,7 @@ DROP TABLE IF EXISTS admin;
 CREATE TABLE admin (
   admin_id      INT NOT NULL AUTO_INCREMENT,
   login_id      VARCHAR(30) NOT NULL,
-  password_hash CHAR(64) NOT NULL,
+  password_hash VARCHAR(100) NOT NULL,
   PRIMARY KEY (admin_id),
   UNIQUE KEY uk_admin_login_id (login_id)
 );
