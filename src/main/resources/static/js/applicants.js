@@ -225,9 +225,8 @@ async function logout() {
     }
 }
 
-
-// 행사 상세 화면 표시
-function showEventDetail(event) {
+//행사 상세 화면 표시
+async function showEventDetail(event) {
     eventListSection.hidden = true;
     eventDetailSection.hidden = false;
 
@@ -242,6 +241,16 @@ function showEventDetail(event) {
     document.getElementById("applicant-list").replaceChildren();
 
     window.scrollTo(0, 0);
+
+    // 신청자 명단 조회
+    try {
+        const applicants = await getApplicants(event.eventId);
+        renderApplicants(applicants);
+
+    } catch (error) {
+        console.error(error);
+        alert("신청자 명단 조회에 실패했습니다.");
+    }
 }
 
 // 행사 목록 화면 표시
@@ -358,6 +367,33 @@ function createApplicationRow(applicant) {
 	row.appendChild(paidcell);
 	
 	return row;
+}
+
+// 신청자 명단 렌더링
+function renderApplicants(applicants) {
+    const applicantList =
+        document.getElementById("applicant-list");
+
+    applicantList.replaceChildren();
+
+    if (applicants.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 6;
+        cell.textContent = "신청자가 없습니다.";
+
+        row.appendChild(cell);
+        applicantList.appendChild(row);
+
+        return;
+    }
+
+    applicants.forEach(applicant => {
+        applicantList.appendChild(
+            createApplicantRow(applicant)
+        );
+    });
 }
 // 로그아웃 버튼 클릭 이벤트 연결
 logoutButton.addEventListener("click", logout);
