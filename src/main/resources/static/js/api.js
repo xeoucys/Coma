@@ -113,3 +113,10 @@ function checkAdminResponse(response) {
         throw new Error("로그인이 필요합니다.");
     }
 }
+
+//신천장 명단 불러오기
+async function getApplicants(eventId){
+	const response = await fetch(`/api/admin/events/${eventId}/applicants`);
+	
+	return await response.json();
+}
