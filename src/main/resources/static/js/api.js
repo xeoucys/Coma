@@ -116,7 +116,7 @@ function checkAdminResponse(response) {
 
 //신천장 명단 불러오기
 async function getApplicants(eventId){
-	const response = await fetch(`/api/admin/events/${eventId}/applicants`);
+	const response = await fetch(`/api/admin/events/${eventId}/applications`);
 	
 	if (!response.ok) {
 	    throw new Error("서버 요청에 실패했습니다.");
