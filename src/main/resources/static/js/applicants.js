@@ -132,7 +132,7 @@ function renderEvents(events) {
     });
 }
 
-// 5. STOCK 메시지 처리
+// STOCK 메시지 처리
 function updateStock(message) {
     const options = document.querySelectorAll(
         "[data-event-id][data-option-id]"
@@ -143,11 +143,21 @@ function updateStock(message) {
             option.dataset.eventId === String(message.eventId) &&
             option.dataset.optionId === String(message.optionId)
         ) {
-            option.textContent =
+            // 상세 화면
+            if (option.classList.contains("option-count")) {
+                option.textContent = `${message.remaining}개`;
+            } else {
+                // 행사 목록 화면
+                option.textContent =
+                    message.remaining === 0
+                        ? "품절"
+                        : `${message.remaining}개 남음`;
+            }
+
+            option.classList.toggle(
+                "sold-out",
                 message.remaining === 0
-                    ? "품절"
-                    : `${message.remaining}개 남음`;
-					option.classList.toggle("sold-out", message.remaining === 0);
+            );
         }
     });
 }
