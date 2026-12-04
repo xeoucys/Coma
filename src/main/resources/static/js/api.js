@@ -120,3 +120,18 @@ async function getApplicants(eventId){
 	
 	return await response.json();
 }
+
+//입금 여부 변경
+async function updatePaid(applicationId, paid){
+	const response = await fetch(`/api/admin/applications/${applicationId}/paid`,
+		{
+			method: "PATCH",
+			headers: {
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify({paid: paid})
+		}
+	);
+	
+	return await response.json();
+}
