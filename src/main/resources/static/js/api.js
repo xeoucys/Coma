@@ -118,6 +118,10 @@ function checkAdminResponse(response) {
 async function getApplicants(eventId){
 	const response = await fetch(`/api/admin/events/${eventId}/applicants`);
 	
+	if (!response.ok) {
+	    throw new Error("서버 요청에 실패했습니다.");
+	}
+	
 	return await response.json();
 }
 
@@ -132,6 +136,10 @@ async function updatePaid(applicationId, paid){
 			body: JSON.stringify({paid: paid})
 		}
 	);
+	
+	if (!response.ok) {
+	    throw new Error("서버 요청에 실패했습니다.");
+	}
 	
 	return await response.json();
 }

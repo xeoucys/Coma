@@ -227,7 +227,6 @@ async function logout() {
 
 
 // 행사 상세 화면 표시
-// 행사 상세 화면 표시
 function showEventDetail(event) {
     eventListSection.hidden = true;
     eventDetailSection.hidden = false;
@@ -304,6 +303,62 @@ function renderOptionSummary(event) {
     });
 }
 
+//신청자 정보 행 생성
+function createApplicationRow(applicant) {
+	const row = document.createElement("tr");
+	
+	const values = [
+		applicant.studentId,
+		applicant.name,
+		applicant.optionName,
+		applicant.appliedAt,
+		applicant.pickupDate
+	]
+	
+	values.forEach(value => {
+		const cell = document.createElement("td");
+		cell.textContent = value;
+		row.appendChild(cell);
+	})
+	
+	//입금 여부 체크박스
+	const paidCell = document.createElement("td");
+	const checkbox = document.createElement("input");
+	
+	checkbox.type = "checkbox";
+	checkbox.checked = applicant.paid;
+	
+	checkbox.addEventListener("change", async () =>{
+		const paid = checkbox.checked;
+		
+		checkbox.disabled = true;
+		
+		try {
+			const result = await updatePaid(
+		    	applicant.applicationId, paid
+		    );
+
+		    if (result.success === false) {
+		    	throw new Error("입금 여부 변경 실패");
+		    }
+		    
+			applicant.paid = paid;
+
+		} catch (error) {
+			checkbox.checked = applicant.paid;
+			alert("입금 여부 변경에 실패했습니다.");
+			console.error(error);
+
+		} finally {
+			checkbox.disabled = false;
+		}
+	});
+	
+	paidCell.appendchild(checkbox);
+	row.appendChild(paidcell);
+	
+	return row;
+}
 // 로그아웃 버튼 클릭 이벤트 연결
 logoutButton.addEventListener("click", logout);
 linkButton.addEventListener("click", () =>{
