@@ -243,6 +243,57 @@ function showEventList() {
     window.scrollTo(0, 0);
 }
 
+// 옵션별 집계 표시
+function renderOptionSummary(event) {
+    const summary = document.getElementById("option-summary");
+
+    summary.replaceChildren();
+
+    event.options.forEach(option => {
+
+        // 옵션 카드
+        const card = document.createElement("div");
+        card.className = "option-card";
+
+        // 옵션 이름
+        const name = document.createElement("h3");
+        name.textContent = option.name;
+
+        // 잔여 수량 안내
+        const label = document.createElement("p");
+        label.className = "option-label";
+        label.textContent = "잔여 수량";
+
+        // 잔여 수량
+        const count = document.createElement("p");
+        count.className = "option-count";
+
+        count.dataset.eventId = event.eventId;
+        count.dataset.optionId = option.optionId;
+
+        // 행사 목록의 최신 잔여 수량 확인
+        const remainingElement = document.querySelector(
+            `.event-card [data-event-id="${event.eventId}"][data-option-id="${option.optionId}"]`
+        );
+
+        let remaining = option.remaining;
+
+        if (remainingElement) {
+            remaining =
+                remainingElement.textContent === "품절"
+                    ? 0
+                    : parseInt(remainingElement.textContent, 10);
+        }
+
+        count.textContent = `${remaining}개`;
+
+        count.classList.toggle("sold-out", remaining === 0);
+
+        card.append(name, label, count);
+        summary.appendChild(card);
+    });
+}
+
 // 로그아웃 버튼 클릭 이벤트 연결
 logoutButton.addEventListener("click", logout);
 linkButton.addEventListener("click", () =>{
