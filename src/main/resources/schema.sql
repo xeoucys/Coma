@@ -7,26 +7,13 @@ DROP TABLE IF EXISTS event_pickup_date;
 DROP TABLE IF EXISTS event;
 DROP TABLE IF EXISTS admin;
 
-CREATE TABLE admin (
-  admin_id      INT NOT NULL AUTO_INCREMENT,
-  login_id      VARCHAR(30) NOT NULL,
-  password_hash VARCHAR(100) NOT NULL,
-  PRIMARY KEY (admin_id),
-  UNIQUE KEY uk_admin_login_id (login_id)
-);
-
--- 행사: 만든 관리자(admin_id)에게 속함
 CREATE TABLE event (
   event_id INT NOT NULL AUTO_INCREMENT,
-  admin_id INT NOT NULL,
   name     VARCHAR(100) NOT NULL,
   open_at  DATETIME NOT NULL,
   close_at DATETIME NOT NULL,
   closed   BOOLEAN NOT NULL DEFAULT FALSE,
-  PRIMARY KEY (event_id),
-
-  UNIQUE KEY uk_event_event_admin (event_id, admin_id),
-  FOREIGN KEY (admin_id) REFERENCES admin (admin_id) ON DELETE RESTRICT
+  PRIMARY KEY (event_id)
 );
 
 CREATE TABLE event_pickup_date (
@@ -48,19 +35,15 @@ CREATE TABLE event_option (
   FOREIGN KEY (event_id) REFERENCES event (event_id) ON DELETE CASCADE
 );
 
--- 납부자 명단: 관리자마다 따로 관리 (같은 학번이 여러 관리자 명단에 있을 수 있음)
 CREATE TABLE member (
-  admin_id   INT NOT NULL,
   student_id CHAR(7) NOT NULL,
   name       VARCHAR(64) NOT NULL,
-  PRIMARY KEY (admin_id, student_id),
-  FOREIGN KEY (admin_id) REFERENCES admin (admin_id) ON DELETE RESTRICT
+  PRIMARY KEY (student_id)
 );
 
 CREATE TABLE application (
   application_id INT NOT NULL AUTO_INCREMENT,
   event_id       INT NOT NULL,
-  admin_id       INT NOT NULL,   -- 행사 주인. (event_id, admin_id) FK로 event와 항상 일치
   option_id      INT NOT NULL,
   student_id     CHAR(7) NOT NULL,
   name           VARCHAR(64) NOT NULL,
@@ -70,8 +53,17 @@ CREATE TABLE application (
   paid           BOOLEAN NOT NULL DEFAULT FALSE,
   PRIMARY KEY (application_id),
   UNIQUE KEY uk_application_student_event (student_id, event_id),
-  FOREIGN KEY (event_id, admin_id) REFERENCES event (event_id, admin_id) ON DELETE CASCADE,
+  FOREIGN KEY (event_id) REFERENCES event (event_id) ON DELETE CASCADE,
   FOREIGN KEY (option_id, event_id) REFERENCES event_option (option_id, event_id) ON DELETE CASCADE,
-  FOREIGN KEY (admin_id, student_id) REFERENCES member (admin_id, student_id) ON DELETE RESTRICT,
+  FOREIGN KEY (student_id) REFERENCES member (student_id) ON DELETE RESTRICT,
   FOREIGN KEY (event_id, pickup_date) REFERENCES event_pickup_date (event_id, pickup_date) ON DELETE CASCADE
+);
+
+-- 관리자 계정 (비밀번호는 SHA-256 해시로 저장)
+CREATE TABLE admin (
+  admin_id      INT NOT NULL AUTO_INCREMENT,
+  login_id      VARCHAR(30) NOT NULL,
+  password_hash VARCHAR(100) NOT NULL,
+  PRIMARY KEY (admin_id),
+  UNIQUE KEY uk_admin_login_id (login_id)
 );
