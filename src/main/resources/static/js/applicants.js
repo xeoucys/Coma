@@ -99,10 +99,24 @@ function createEventCard(event) {
 	deleteButton.textContent = "행사 삭제";
 
 	// 행사 삭제 버튼 클릭 이벤트
-	deleteButton.addEventListener("click", (e) => {
+	deleteButton.addEventListener("click", async (e) => {
 	    e.stopPropagation();
 
-	    // 추후 행사 삭제 로직 구현
+	    if (!confirm("삭제된 행사는 복구할 수 없습니다. 삭제 전 CSV 파일을 다운로드해 주세요. 정말 삭제하시겠습니까?")) {
+	        return;
+	    }
+
+	    try {
+	        await deleteEvent(event.eventId);
+
+	        card.remove();
+
+	        alert("행사가 삭제되었습니다.");
+
+	    } catch (error) {
+	        console.error(error);
+	        alert("행사 삭제에 실패했습니다.");
+	    }
 	});
 
 	// 카드 하단에 행사 상태 및 삭제 버튼 추가
@@ -196,7 +210,7 @@ window.addEventListener("socket-message", event => {
 window.addEventListener("socket-reconnected", async () => {
     try {
         const events = await getEvents();
-        renderEvents(events);
+        renderEvents(mockEvents);
         document.getElementById("connection-status").hidden = true;
     } catch (error) {
         console.error("행사 목록 갱신 실패:", error);
