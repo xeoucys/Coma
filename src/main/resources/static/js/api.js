@@ -113,3 +113,33 @@ function checkAdminResponse(response) {
         throw new Error("로그인이 필요합니다.");
     }
 }
+
+//신천장 명단 불러오기
+async function getApplicants(eventId){
+	const response = await fetch(`/api/admin/events/${eventId}/applications`);
+	
+	if (!response.ok) {
+	    throw new Error("서버 요청에 실패했습니다.");
+	}
+	
+	return await response.json();
+}
+
+//입금 여부 변경
+async function updatePaid(applicationId, paid){
+	const response = await fetch(`/api/admin/applications/${applicationId}/paid`,
+		{
+			method: "PATCH",
+			headers: {
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify({paid: paid})
+		}
+	);
+	
+	if (!response.ok) {
+	    throw new Error("서버 요청에 실패했습니다.");
+	}
+	
+	return await response.json();
+}
