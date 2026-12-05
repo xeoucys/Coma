@@ -53,7 +53,7 @@ public class AdminService {
     	}
     	
     	// 2. 가입코드가 맞는지
-    	if(!signupCode.equals(req.getLoginId())) {
+    	if(!signupCode.equals(req.getSignupCode())) {
     		throw new ApplyException(ErrorCode.INVALID_INPUT);
     	}
     	
@@ -121,7 +121,7 @@ public class AdminService {
     	sb.append("옵션,신청 수\n");
     	for (SummaryDto summ : getSummary(eventId)) {
     		sb.append(csv(summ.getOptionName())).append(',');
-    		sb.append(summ.getCount()).append(',');
+    		sb.append(summ.getCount()).append('\n');
     	}
     	
     	return sb.toString();    	
