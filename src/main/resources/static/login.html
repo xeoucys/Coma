@@ -4,15 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>관리자 로그인</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
 </head>
-<body>
-    <!-- 관리자 로그인 (3순위) - UI: login.html -->
+<body class="login-page">
     <main class="container">
         <h1>관리자 로그인</h1>
         <!-- TODO: 아이디, 비밀번호 입력 → POST /api/admin/login
              성공하면 applicants.html 로 이동 -->
-        <form id="login-form"></form>
+			 
+		<form id="login-form">
+			<!--아이디-->
+			<section class="login-view">
+				<label for="login-id">
+					아이디 <span class="required">*</span>
+				</label>
+				<input type="text"
+					id="login-id"
+				    placeholder="아이디"
+				    required>
+			</section>
+			
+			<!--비밀번호-->
+			<section class="login-view">
+				<label for="login-password">
+					비밀번호 <span class="required">*</span>
+				</label>
+				<input type="text"
+					id="login-password"
+				    placeholder="비밀번호"
+				    required>
+			</section>		
+
+			<!-- 회원가입 버튼 -->
+			<div class="login-area">
+			    <button type="submit"
+			            id="login-button">
+			        로그인하기
+			    </button>
+			    <p id="message" role="status"></p>
+			</div>
+		</form>
     </main>
 
     <script src="js/api.js"></script>
