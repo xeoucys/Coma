@@ -1,6 +1,5 @@
 package com.coma.snack.websocket;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.coma.snack.dto.StockMessage;
@@ -10,11 +9,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @Component
 public class StockNotifier {
 
-    @Autowired
-    private StockWebSocketHandler stockWebSocketHandler;
-
-    @Autowired
-    private ObjectMapper objectMapper;
+    private final StockWebSocketHandler stockWebSocketHandler;
+    private final ObjectMapper objectMapper;
+    
+    public StockNotifier(StockWebSocketHandler stockWebSocketHandler, ObjectMapper objectMapper) {
+    	this.stockWebSocketHandler = stockWebSocketHandler;
+    	this.objectMapper = objectMapper;
+    }
 
     // 남은 수량이 바뀌었다고 모든 화면에 알리기
     public void notifyStock(Integer eventId, Integer optionId, int remaining) {
