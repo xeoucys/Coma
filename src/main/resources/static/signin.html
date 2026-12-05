@@ -4,14 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>관리자 회원가입</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/signin.css">
 </head>
-<body>
+<body class="signin-page">
     <!-- 관리자 회원가입 (3순위) - UI: signin.html / 가입 제한 방식은 아직 정하지 않음 (설계 4. 확인이 필요한 부분) -->
     <main class="container">
         <h1>회원가입</h1>
-        <!-- TODO: 아이디, 비밀번호 입력 → POST /api/admin/signup -->
-        <form id="signin-form"></form>
+        <!-- TODO: 아이디, 비밀번호 입력 → POST /api/admin/signup -->        
+        <form id="signin-form">
+        	<!-- 아이디 -->
+            <section class="signin-view">
+                <label for="signin-id">
+                   	아이디 <span class="required">*</span>
+                </label>
+                <input type="text"
+                       id="signin-id"
+                       name="loginId"
+                       placeholder="아이디"
+                       required>
+            </section>
+            
+            <!-- 비밀번호 -->
+            <section class="signin-view">
+                <label for="signin-password">
+                   	비밀번호 <span class="required">*</span>
+                </label>
+                <input type="text"
+                       id="signin-password"
+                       name="password"
+                       placeholder="비밀번호"
+                       required>
+            </section>
+            
+            <!-- 회원가입 코드 -->
+            <section class="signin-view">
+                <label for="signin-code">
+                   	가입코드 <span class="required">*</span>
+                </label>
+                <input type="text"
+                       id="signin-code"
+                       name="code"
+                       placeholder="가입코드"
+                       required>
+            </section>
+			
+			<!-- 회원가입 버튼 -->
+            <div class="signin-area">
+                <button type="submit"
+                        id="signin-button">
+                    회원가입하기
+                </button>
+                <p id="message" role="status"></p>
+            </div>
+    	</form>
     </main>
 
     <script src="js/api.js"></script>
