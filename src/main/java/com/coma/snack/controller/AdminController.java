@@ -50,7 +50,7 @@ public class AdminController {
             throw new ApplyException(ErrorCode.INVALID_INPUT);
         }
         for (MemberDto member : members) {
-            if (member.getStudentId() == null || !member.getStudentId().matches("\\d{7}")) {
+            if (member.getStudentId() == null || !member.getStudentId().matches(MemberDto.STUDENT_ID_PATTERN)) {
                 throw new ApplyException(ErrorCode.INVALID_INPUT);
             }
             if (member.getName() == null || member.getName().isBlank()) {
