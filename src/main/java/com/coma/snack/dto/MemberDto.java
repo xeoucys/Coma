@@ -2,6 +2,9 @@ package com.coma.snack.dto;
 
 public class MemberDto {
 
+	// 학번 형식: 숫자 7자리
+    public static final String STUDENT_ID_PATTERN = "\\d{7}";
+	
     private String studentId; // 학번
     private String name; // 이름
 
