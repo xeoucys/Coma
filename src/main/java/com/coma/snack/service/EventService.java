@@ -75,4 +75,13 @@ public class EventService {
         detail.setOptions(optionDao.findByEventId(eventId));
         return detail;
     }
+    
+    // 행사 삭제 -- 옵션, 수령일, 신청 내역도 함께 삭제됨(외래키)
+    public void deleteEvent(Integer eventId) {
+    	EventDto event = eventDao.findById(eventId);
+    	if(event == null) {
+    		throw new ApplyException(ErrorCode.EVENT_NOT_FOUND);
+    	}
+    	eventDao.delete(eventId);
+    }
 }
