@@ -3,7 +3,6 @@ package com.coma.snack.controller;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -35,12 +34,14 @@ import jakarta.servlet.http.HttpSession;
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
-
-    @Autowired
-    private AdminService adminService;
+	
+	private final AdminService adminService;
+    private final EventService eventService;
     
-    @Autowired
-    private EventService eventService;
+    public AdminController(AdminService adminService, EventService eventService) {
+    	this.adminService = adminService;
+    	this.eventService = eventService;
+    }
 
     // 납부자 명단 등록 (members.html)
     @PostMapping("/members")
