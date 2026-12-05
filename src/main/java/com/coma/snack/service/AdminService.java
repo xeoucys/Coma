@@ -6,18 +6,17 @@ import java.security.NoSuchAlgorithmException;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
 import com.coma.snack.dao.AdminDao;
-import com.coma.snack.dao.MemberDao;
-import com.coma.snack.dto.AdminSignupRequest;
 import com.coma.snack.dao.ApplicationDao;
-import com.coma.snack.dto.MemberDto;
+import com.coma.snack.dao.MemberDao;
 import com.coma.snack.dto.AdminDto;
+import com.coma.snack.dto.AdminSignupRequest;
 import com.coma.snack.dto.ApplicationDto;
+import com.coma.snack.dto.MemberDto;
 import com.coma.snack.dto.SummaryDto;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
@@ -25,21 +24,22 @@ import com.coma.snack.exception.ErrorCode;
 @Service
 public class AdminService {
 
-    @Autowired
-    private MemberDao memberDao;
-    
-    @Autowired
-    private AdminDao adminDao;
-    
-    @Autowired
-    private ApplicationDao applicationDao;
+    private final MemberDao memberDao;
+    private final AdminDao adminDao;
+    private final ApplicationDao applicationDao;
+    private final String signupCode;
     
     // 신청 시각 형식 지정 (0000-00-00 00:00)
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
-    @Value("${admin.signup-code}")
-    private String signupCode;
-
+    public AdminService(MemberDao memberDao, AdminDao adminDao, ApplicationDao applicationDao,
+            @Value("${admin.signup-code}") String signupCode) {
+    		this.memberDao = memberDao;
+    		this.adminDao = adminDao;
+    		this.applicationDao = applicationDao;
+    		this.signupCode = signupCode;
+}
+    
     // 납부자 명단 저장
     public void registerMembers(List<MemberDto> members) {
         memberDao.insertAll(members);
