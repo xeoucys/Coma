@@ -5,6 +5,7 @@ DROP TABLE IF EXISTS member;
 DROP TABLE IF EXISTS event_option;
 DROP TABLE IF EXISTS event_pickup_date;
 DROP TABLE IF EXISTS event;
+DROP TABLE IF EXISTS admin;
 
 CREATE TABLE event (
   event_id INT NOT NULL AUTO_INCREMENT,
@@ -56,4 +57,13 @@ CREATE TABLE application (
   FOREIGN KEY (option_id, event_id) REFERENCES event_option (option_id, event_id) ON DELETE CASCADE,
   FOREIGN KEY (student_id) REFERENCES member (student_id) ON DELETE RESTRICT,
   FOREIGN KEY (event_id, pickup_date) REFERENCES event_pickup_date (event_id, pickup_date) ON DELETE CASCADE
+);
+
+-- 관리자 계정 (비밀번호는 SHA-256 해시로 저장)
+CREATE TABLE admin (
+  admin_id      INT NOT NULL AUTO_INCREMENT,
+  login_id      VARCHAR(30) NOT NULL,
+  password_hash VARCHAR(100) NOT NULL,
+  PRIMARY KEY (admin_id),
+  UNIQUE KEY uk_admin_login_id (login_id)
 );
