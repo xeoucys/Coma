@@ -58,6 +58,8 @@ async function registerMember(request){
 		}
 	);
 	
+	checkAdminResponse(response);
+	
 	return await response.json();
 }
 
@@ -93,16 +95,21 @@ async function adminLogin(request){
 
 //로그아웃
 async function adminLogout(){
-	const response = await fetch(`/api/admin/logout`,
-		{
-			method: "POST",
-			headers:{
-				"Content-Type": "application/json"
-			},
-			bodybody: JSON.stringify(request)
-		}
-	);
-	
-	return await response.json();
+	const response = await fetch("/api/admin/logout", {
+	        method: "POST"
+	    });
+
+	    checkAdminResponse(response);
+
+	    if (!response.ok) {
+	        throw new Error("로그아웃에 실패했습니다.");
+	    }
 }
-	// 요청·응답 형식: docs/design-server-api.md 4-2
+
+// 관리자 인증 확인
+function checkAdminResponse(response) {
+    if (response.status === 401) {
+        window.location.replace("login.html");
+        throw new Error("로그인이 필요합니다.");
+    }
+}

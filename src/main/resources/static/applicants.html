@@ -1,25 +1,87 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>신청자 관리</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/applicants.css">
 </head>
-<body>
-    <!-- 관리자 행사 목록·신청자 관리 (2~3순위) - UI: applicants.html -->
-    <main class="container">
-        <!-- TODO: 상단 "행사 생성" → event-management.html 로 이동 -->
-        <nav><a href="event-management.html">행사 생성</a></nav>
 
-        <!-- TODO: 행사 카드 목록 (행사 이름, 신청 기간, 옵션별 남은 수량, 행사 상태, 행사 삭제)
-             카드를 누르면 신청자 명단, 옵션별 집계, 입금 여부, CSV 다운로드 표시
-             관리자 API가 401을 돌려주면 login.html 로 이동 -->
-        <section id="admin-event-list"></section>
+<body class="applicants-page">
+    <main class="container">
+        <header class="top-margin">
+            <button type="button" id="logout-button">로그아웃</button>
+            <button type="button" id="link-button">행사 생성</button>
+        </header>
+
+        <!-- 서버 연결 상태 -->
+        <p id="connection-status" role="status" hidden>
+            서버와 연결이 끊어졌습니다.
+        </p>
+
+        <!-- 행사 목록 화면 -->
+        <section id="event-list-section">
+            <section id="admin-event-list"></section>
+        </section>
+
+        <!-- 행사 상세 화면 -->
+        <section id="event-detail-section" hidden>
+            <button type="button" id="back-button">
+                ← 행사 목록으로
+            </button>
+            <h1 id="event-name"></h1>
+            <div class="detail-divider"></div>
+
+            <!-- 옵션별 집계 -->
+            <section class="detail-block">
+                <h2>옵션별 집계</h2>
+                <div id="option-summary"></div>
+            </section>
+
+            <!-- 신청자 명단 -->
+            <section class="detail-block">
+                <div class="section-header">
+                    <h2>신청자 명단</h2>
+                    <a id="csv-download" download>
+                        CSV 다운로드
+                    </a>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table id="applicant-table">
+                        <thead>
+                            <tr>
+                                <th>학번</th>
+                                <th>이름</th>
+                                <th>옵션</th>
+                                <th>신청 시각</th>
+                                <th>수령일</th>
+                                <th>입금 여부</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicant-list"></tbody>
+                    </table>
+                </div>
+
+                <p class="scroll-guide">
+                    좌우로 스크롤하여 전체 명단을 확인하세요.
+                </p>
+            </section>
+        </section>
+
     </main>
 
     <script src="js/api.js"></script>
     <script src="js/socket.js"></script>
     <script src="js/applicants.js"></script>
+
+    <script>
+        getEvents()
+            .then(events => renderEvents(events))
+            .catch(error => console.error(error));
+    </script>
+
 </body>
+
 </html>
