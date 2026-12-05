@@ -43,7 +43,7 @@ public class AdminService {
     	}
     	
     	// 2. 가입코드가 맞는지
-    	if(!signupCode.equals(req.getLoginId())) {
+    	if(!signupCode.equals(req.getSignupCode())) {
     		throw new ApplyException(ErrorCode.INVALID_INPUT);
     	}
     	
