@@ -102,7 +102,7 @@ public class AdminController {
     }
     
     // CSV 다운로드 (applications.html)
-    @GetMapping("events/{eventId}/applications.csv")
+    @GetMapping("/events/{eventId}/applications.csv")
     public ResponseEntity<byte[]> downloadCsv(@PathVariable("eventId") Integer eventId) {
     	//  행사 조회
     	EventDetailDto event = eventService.getEventDetail(eventId);
