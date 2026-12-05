@@ -137,4 +137,13 @@ public class AdminService {
     	}
     	return value;
     }
+    
+    // 개별 신청의 입금 여부 변경
+    public void updatePaid(Integer applicationId, boolean paid) {
+    	int updated = applicationDao.updatePaid(applicationId, paid);
+    	// 변경 사항 확인, 바뀌지 않았으면 없는 신청임
+    	if(updated == 0) {
+    		throw new ApplyException(ErrorCode.INVALID_INPUT);
+    	}
+    }
 }
