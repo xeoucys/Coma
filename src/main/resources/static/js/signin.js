@@ -1,7 +1,17 @@
+const uploadForm = document.getElementById("signin-form");
+const message = document.getElementById("message");
+
 //회원가입
-async function signIn(){
+async function signIn(event){
+	console.log("signIn 함수 실행");
+	
+	
+	event.preventDefault();
+	
+	console.log("기본 제출 방지:", event.defaultPrevented);
+	
 	const loginId = 
-		document.getElementById("siginin-id").value.trim();
+		document.getElementById("signin-id").value.trim();
 		
 	const password = 
 		document.getElementById("signin-password").value.trim();
@@ -18,11 +28,14 @@ async function signIn(){
 	
 	//회원가입 요청하기
 	try{
-		const result = await adminSignIn(request);
+		const result = await adminSignup(request);
 		
 		showPopup(result.message);
-		
-		window.location.href = `login.html`;
+
+		if(result.success){
+			window.location.href = "login.html";
+		}
+
 	} catch(error){
 		console.error(error);
 		showPopup(error.message);
