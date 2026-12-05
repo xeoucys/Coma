@@ -121,7 +121,7 @@ public class AdminService {
     	sb.append("옵션,신청 수\n");
     	for (SummaryDto summ : getSummary(eventId)) {
     		sb.append(csv(summ.getOptionName())).append(',');
-    		sb.append(summ.getCount()).append(',');
+    		sb.append(summ.getCount()).append('\n');
     	}
     	
     	return sb.toString();    	
