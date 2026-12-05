@@ -143,3 +143,15 @@ async function updatePaid(applicationId, paid){
 	
 	return await response.json();
 }
+
+async function deleteEvent(eventId){
+	const response = await fetch(`/api/admin/events/${eventId}`,
+		{
+			method: "DELETE"
+		}
+	);
+	
+	if(!response.ok){
+		throw new Error("행사 삭제에 실패했습니다.");
+	}
+}
