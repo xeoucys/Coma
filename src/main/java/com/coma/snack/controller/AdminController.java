@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.coma.snack.config.AdminInterceptor;
 import com.coma.snack.dto.AdminLoginRequest;
 import com.coma.snack.dto.AdminSignupRequest;
 import com.coma.snack.dto.ApplicationDto;
@@ -85,7 +86,7 @@ public class AdminController {
     		throw new ApplyException(ErrorCode.ADMIN_AUTH_FAILED);
     	}
     	
-    	session.setAttribute("ADMIN", true);
+    	session.setAttribute(AdminInterceptor.ADMIN_SESSION, true);
     	return success("로그인되었습니다.");
     }
     
