@@ -1,12 +1,14 @@
-const uploadForm = document.getElementById("login-form");
+const loginForm = document.getElementById("login-form");
 const message = document.getElementById("message");
 
-async function logIn(){
+async function login(event){
+	event.preventDefault();
+	
 	const loginId = 
-		document.getElementById("siginin-id").value.trim();
+		document.getElementById("login-id").value.trim();
 		
 	const password = 
-		document.getElementById("signin-password").value.trim();
+		document.getElementById("login-password").value.trim();
 	
 	const request = {
 		loginId: loginId,
@@ -14,15 +16,17 @@ async function logIn(){
 	};
 	
 	//로그인 요청하기
-	try{
-		const result = await adminLogin(request);
-		
-		showPopup(result.message);
-		
-		window.location.href = "applicants.html";
-	} catch(error){
-		console.error(error);
-		showPopup(error.message);
+	try {
+	    const result = await adminLogin(request);
+
+	    showPopup(result.message);
+
+	    if (result.success === true) {
+	        window.location.href = "applicants.html";
+	    }
+	} catch (error) {
+	    console.error(error);
+	    showPopup(error.message);
 	}
 }
 
@@ -30,4 +34,4 @@ function showPopup(text){
 	alert(text);
 }
 
-uploadForm.addEventListener("submit", logIn);
+loginForm.addEventListener("submit", login);
