@@ -13,9 +13,8 @@ import org.springframework.stereotype.Repository;
 
 import com.coma.snack.dto.AdminDto;
 
-/**
- * admin(관리자 계정) 테이블 접근 (담당: 변연경)
- */
+//admin(관리자 계정) 테이블 접근 (담당: 변연경)
+
 @Repository
 public class AdminDao {
 
