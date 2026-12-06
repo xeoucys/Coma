@@ -1,7 +1,6 @@
 const uploadForm = document.getElementById("login-form");
 const message = document.getElementById("message");
 
-//회원가입
 async function logIn(){
 	const loginId = 
 		document.getElementById("siginin-id").value.trim();
