@@ -8,10 +8,13 @@ import org.springframework.stereotype.Component;
 @Component
 public class DbConnection implements CommandLineRunner {
 
-    @Autowired
-    private JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate jdbcTemplate;
+    
+    public DbConnection(JdbcTemplate jdbcTemplate) {
+		this.jdbcTemplate = jdbcTemplate;
+	}
 
-    @Override
+	@Override
     public void run(String... args) throws Exception {
         System.out.println("DB 연결 확인 시작!");
 

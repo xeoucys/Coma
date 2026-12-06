@@ -2,7 +2,6 @@ package com.coma.snack.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,11 +22,13 @@ import com.coma.snack.websocket.StockNotifier;
 @RequestMapping("/api")
 public class ApplyController {
 
-    @Autowired
-    private ApplyService applyService;
-
-    @Autowired
-    private StockNotifier stockNotifier;
+    private final ApplyService applyService;
+    private final StockNotifier stockNotifier;
+    
+    public ApplyController(ApplyService applyService, StockNotifier stockNotifier) {
+    	this.applyService = applyService;
+    	this.stockNotifier = stockNotifier;
+    }
 
     // 간식 신청 (event.html)
     @PostMapping("/events/{eventId}/applications")
