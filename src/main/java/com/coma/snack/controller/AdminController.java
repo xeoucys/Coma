@@ -3,7 +3,6 @@ package com.coma.snack.controller;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -18,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.coma.snack.config.AdminInterceptor;
 import com.coma.snack.dto.AdminLoginRequest;
 import com.coma.snack.dto.AdminSignupRequest;
 import com.coma.snack.dto.ApplicationDto;
@@ -35,12 +35,14 @@ import jakarta.servlet.http.HttpSession;
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
-
-    @Autowired
-    private AdminService adminService;
+	
+	private final AdminService adminService;
+    private final EventService eventService;
     
-    @Autowired
-    private EventService eventService;
+    public AdminController(AdminService adminService, EventService eventService) {
+    	this.adminService = adminService;
+    	this.eventService = eventService;
+    }
 
     // 납부자 명단 등록 (members.html)
     @PostMapping("/members")
@@ -49,7 +51,7 @@ public class AdminController {
             throw new ApplyException(ErrorCode.INVALID_INPUT);
         }
         for (MemberDto member : members) {
-            if (member.getStudentId() == null || !member.getStudentId().matches("\\d{7}")) {
+            if (member.getStudentId() == null || !member.getStudentId().matches(MemberDto.STUDENT_ID_PATTERN)) {
                 throw new ApplyException(ErrorCode.INVALID_INPUT);
             }
             if (member.getName() == null || member.getName().isBlank()) {
@@ -85,7 +87,7 @@ public class AdminController {
     		throw new ApplyException(ErrorCode.ADMIN_AUTH_FAILED);
     	}
     	
-    	session.setAttribute("ADMIN", true);
+    	session.setAttribute(AdminInterceptor.ADMIN_SESSION, true);
     	return ApplyResponse.success("로그인되었습니다.");
     }
     

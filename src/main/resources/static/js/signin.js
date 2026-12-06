@@ -3,13 +3,9 @@ const message = document.getElementById("message");
 
 //회원가입
 async function signIn(event){
-	console.log("signIn 함수 실행");
-	
 	
 	event.preventDefault();
-	
-	console.log("기본 제출 방지:", event.defaultPrevented);
-	
+		
 	const loginId = 
 		document.getElementById("signin-id").value.trim();
 		

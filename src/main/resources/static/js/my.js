@@ -4,8 +4,6 @@ const message = document.getElementById("message");
 const eventList = document.getElementById("my-list");
 const myCards = document.querySelector(".my-cards");
 
-console.log("my.js 실행됨");
-
 let isSubmitting=false;
 
 // 행사 카드 생성
@@ -83,16 +81,11 @@ function updateViewButton() {
     const name =
         document.getElementById("my-name").value.trim();
 
-    console.log("학번:", studentId);
-    console.log("이름:", name);
-
     if (!studentId || !name) {
         viewButton.disabled = true;
     } else {
         viewButton.disabled = false;
     }
-
-    console.log("버튼 비활성화 여부:", viewButton.disabled);
 
     viewButton.textContent = "조회하기";
 }
