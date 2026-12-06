@@ -1,4 +1,4 @@
-package com.coma.snack.dto;
+package com.coma.snack.dto.admin;
 
 public class MemberDto {
 

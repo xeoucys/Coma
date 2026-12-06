@@ -8,10 +8,10 @@ import org.springframework.stereotype.Service;
 
 import com.coma.snack.dao.EventDao;
 import com.coma.snack.dao.OptionDao;
-import com.coma.snack.dto.EventDetailDto;
-import com.coma.snack.dto.EventDto;
-import com.coma.snack.dto.EventStatus;
-import com.coma.snack.dto.EventSummaryDto;
+import com.coma.snack.dto.event.EventDetailDto;
+import com.coma.snack.dto.event.EventDto;
+import com.coma.snack.dto.event.EventStatus;
+import com.coma.snack.dto.event.EventSummaryDto;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
 

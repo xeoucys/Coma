@@ -12,9 +12,9 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
-import com.coma.snack.dto.ApplicationDto;
-import com.coma.snack.dto.ApplyRequest;
-import com.coma.snack.dto.SummaryDto;
+import com.coma.snack.dto.admin.SummaryDto;
+import com.coma.snack.dto.apply.ApplicationDto;
+import com.coma.snack.dto.apply.ApplyRequest;
 
 //application 테이블 접근 (담당: 변연경)
 

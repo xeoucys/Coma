@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.coma.snack.dto.EventDetailDto;
-import com.coma.snack.dto.EventSummaryDto;
+import com.coma.snack.dto.event.EventDetailDto;
+import com.coma.snack.dto.event.EventSummaryDto;
 import com.coma.snack.service.EventService;
 
 @RestController

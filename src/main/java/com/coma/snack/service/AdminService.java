@@ -13,11 +13,11 @@ import org.springframework.stereotype.Service;
 import com.coma.snack.dao.AdminDao;
 import com.coma.snack.dao.ApplicationDao;
 import com.coma.snack.dao.MemberDao;
-import com.coma.snack.dto.AdminDto;
-import com.coma.snack.dto.AdminSignupRequest;
-import com.coma.snack.dto.ApplicationDto;
-import com.coma.snack.dto.MemberDto;
-import com.coma.snack.dto.SummaryDto;
+import com.coma.snack.dto.admin.AdminDto;
+import com.coma.snack.dto.admin.AdminSignupRequest;
+import com.coma.snack.dto.admin.MemberDto;
+import com.coma.snack.dto.admin.SummaryDto;
+import com.coma.snack.dto.apply.ApplicationDto;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
 

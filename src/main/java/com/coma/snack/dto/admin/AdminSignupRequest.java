@@ -1,11 +1,13 @@
-package com.coma.snack.dto;
+package com.coma.snack.dto.admin;
 
-public class AdminLoginRequest {
+public class AdminSignupRequest {
 	
 	private String loginId; // 관리자 아이디
 	private String password; // 관리자 비밀번호
+	private String signupCode; // 가입코드
 	
-	public AdminLoginRequest() {
+	public AdminSignupRequest() {
+		
 	}
 
 	public String getLoginId() {
@@ -24,6 +26,14 @@ public class AdminLoginRequest {
 		this.password = password;
 	}
 
+	public String getSignupCode() {
+		return signupCode;
+	}
+
+	public void setSignupCode(String signupCode) {
+		this.signupCode = signupCode;
+	}
 	
 	
+
 }

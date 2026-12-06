@@ -10,7 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
-import com.coma.snack.dto.EventDto;
+import com.coma.snack.dto.event.EventDto;
 
 //event 테이블 접근 (담당: 변연경)
 

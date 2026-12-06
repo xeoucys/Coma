@@ -10,10 +10,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.coma.snack.dto.ApplicationDto;
-import com.coma.snack.dto.ApplyRequest;
 import com.coma.snack.dto.ApplyResponse;
-import com.coma.snack.dto.MemberDto;
+import com.coma.snack.dto.admin.MemberDto;
+import com.coma.snack.dto.apply.ApplicationDto;
+import com.coma.snack.dto.apply.ApplyRequest;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
 import com.coma.snack.service.ApplyService;
