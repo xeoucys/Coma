@@ -1,51 +1,12 @@
 
-// 행사 목록 화면 (담당: 서유정)
-
-// 1. API 명세를 기반으로 한 임시 데이터
-const mockEvents = [
-    {
-        eventId: 1,
-        name: "기말고사 간식 행사",
-        openAt: "2026-12-09T12:00",
-        closeAt: "2026-12-10T18:00",
-        status: "CLOSED",
-        options: [
-            { optionId: 1, name: "논비건 버거", remaining: 12 },
-            { optionId: 2, name: "비건 버거", remaining: 0 }
-        ]
-    },
-	{
-	        eventId: 2,
-	        name: "기말고사 간식 행사",
-	        openAt: "2026-12-09T12:00",
-	        closeAt: "2026-12-10T18:00",
-	        status: "OPEN",
-	        options: [
-	            { optionId: 1, name: "논비건 버거", remaining: 12 },
-	            { optionId: 2, name: "비건 버거", remaining: 0 }
-	        ]
-	    },
-		{
-		        eventId: 3,
-		        name: "기말고사 간식 행사",
-		        openAt: "2026-12-09T12:00",
-		        closeAt: "2026-12-10T18:00",
-		        status: "UPCOMING",
-		        options: [
-		            { optionId: 1, name: "논비건 버거", remaining: 12 },
-		            { optionId: 2, name: "비건 버거", remaining: 0 }
-		        ]
-		    }
-];
-
-// 2. 행사 상태별 안내 문구
+// 행사 상태별 안내 문구
 const statusMessages = {
     OPEN: "신청 가능",
     UPCOMING: "진행 예정",
     CLOSED: "신청 마감"
 };
 
-// 3. 행사 카드 생성
+// 행사 카드 생성
 function createEventCard(event) {
     const card = document.createElement("article");
     card.className = "event-card";
@@ -105,7 +66,7 @@ function createEventCard(event) {
     return card;
 }
 
-// 4. 행사 목록 렌더링
+// 행사 목록 렌더링
 function renderEvents(events) {
     const eventList = document.getElementById("event-list");
     eventList.replaceChildren();
@@ -121,7 +82,7 @@ function renderEvents(events) {
     });
 }
 
-// 5. STOCK 메시지 처리
+// STOCK 메시지 처리
 function updateStock(message) {
     const options = document.querySelectorAll(
         "[data-event-id][data-option-id]"
@@ -141,7 +102,7 @@ function updateStock(message) {
     });
 }
 
-// 6. CLOSED 메시지 처리
+// CLOSED 메시지 처리
 function closeEvent(message) {
     const cards = document.querySelectorAll(
         ".event-card[data-event-id]"
@@ -166,7 +127,7 @@ function closeEvent(message) {
     });
 }
 
-// 7. WebSocket 메시지 이벤트 처리
+// WebSocket 메시지 이벤트 처리
 window.addEventListener("socket-message", event => {
     const message = event.detail;
 
@@ -177,7 +138,7 @@ window.addEventListener("socket-message", event => {
     }
 });
 
-// 8. 재연결 후 최신 행사 목록 조회
+// 재연결 후 최신 행사 목록 조회
 window.addEventListener("socket-reconnected", async () => {
     try {
         const events = await getEvents();
@@ -192,7 +153,7 @@ window.addEventListener("socket-reconnected", async () => {
     }
 });
 
-// 9. WebSocket 연결 끊김 안내
+// WebSocket 연결 끊김 안내
 window.addEventListener("socket-disconnected", event => {
     const status = document.getElementById("connection-status");
     status.textContent = event.detail;
@@ -203,3 +164,11 @@ connectWebSocket();
 document.getElementById("my-page").addEventListener("click", () => {
     window.location.href = "my.html";
 });
+
+document.getElementById("signin-button").addEventListener("click", () => {
+	window.location.href = "signin.html";
+});
+
+document.getElementById("login-button").addEventListener("click", () => {
+	window.location.href = "login.html";
+})

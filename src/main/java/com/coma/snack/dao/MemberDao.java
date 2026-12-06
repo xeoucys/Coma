@@ -7,9 +7,8 @@ import org.springframework.stereotype.Repository;
 
 import com.coma.snack.dto.admin.MemberDto;
 
-/**
- * member(납부자 명단) 테이블 접근 (담당: 변연경)
- */
+//member(납부자 명단) 테이블 접근 (담당: 변연경)
+
 @Repository
 public class MemberDao {
 

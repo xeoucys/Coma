@@ -1,4 +1,3 @@
-const params = new URLSearchParams(window.location.search);
 const uploadForm = document.getElementById("members-form");
 const uploadButton = document.getElementById("upload-button");
 const message = document.getElementById("message");
@@ -53,15 +52,8 @@ async function handleSubmit(event){
 	isSubmitting = true;
 	updateRegisterButton();
 	
-	//`/api/admin/member 요청 결과 수정 요청하기
-	
 	try{
 		const result = await registerMember(request);
-			
-		if(result.success){
-			await loadMembers();
-		}
-			
 		showPopup(result.message);
 		
 	} catch(error){
@@ -97,4 +89,3 @@ logoutButton.addEventListener("click", logout);
 
 //페이지 실행 시 초기화
 updateRegisterButton();
-loadMembers();
