@@ -1,4 +1,4 @@
-package com.coma.snack.websocket;
+package com.coma.snack.dto;
 
 public class StockMessage {
 
