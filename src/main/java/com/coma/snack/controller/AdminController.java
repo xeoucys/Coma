@@ -57,7 +57,7 @@ public class AdminController {
             }
         }
         adminService.registerMembers(members);
-        return success("학생회비 납부자가 등록되었습니다.");
+        return ApplyResponse.success("학생회비 납부자가 등록되었습니다.");
     }
     
     // 관리자 회원가입
@@ -72,7 +72,7 @@ public class AdminController {
     	}
     	
     	adminService.signup(req);
-    	return success("회원가입이 완료되었습니다.");
+    	return ApplyResponse.success("회원가입이 완료되었습니다.");
     }
     
     // 관리자 로그인
@@ -86,23 +86,14 @@ public class AdminController {
     	}
     	
     	session.setAttribute("ADMIN", true);
-    	return success("로그인되었습니다.");
+    	return ApplyResponse.success("로그인되었습니다.");
     }
     
     // 관리자 로그아웃
     @PostMapping("/logout")
     public ApplyResponse logout(HttpSession session) {
     	session.invalidate();
-    	return success("로그아웃되었습니다.");
-    }
-    
-    // 성공 응답
-    private ApplyResponse success(String message) {
-    	ApplyResponse response = new ApplyResponse();
-    	response.setSuccess(true);
-    	response.setCode("SUCCESS");
-    	response.setMessage(message);
-    	return response;
+    	return ApplyResponse.success("로그아웃되었습니다.");
     }
     
     // 신청자 명단 (applicants.html)
@@ -135,12 +126,12 @@ public class AdminController {
     		throw new ApplyException(ErrorCode.INVALID_INPUT);
     	}
     	adminService.updatePaid(applicationId, req.getPaid());
-    	return success("입금 여부가 변경되었습니다.");
+    	return ApplyResponse.success("입금 여부가 변경되었습니다.");
     }
     
     @DeleteMapping("/events/{eventId}")
     public ApplyResponse deleteEvent(@PathVariable("eventId") Integer eventId) {
     	eventService.deleteEvent(eventId);
-    	return success("행사가 삭제되었습니다.");
+    	return ApplyResponse.success("행사가 삭제되었습니다.");
     }
 }

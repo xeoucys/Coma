@@ -104,10 +104,7 @@ public class ApplyService {
         }
 
         // 8. 성공 응답
-        ApplyResponse response = new ApplyResponse();
-        response.setSuccess(true);
-        response.setCode("SUCCESS");
-        response.setMessage("신청이 완료되었습니다.");
+        ApplyResponse response = ApplyResponse.success("신청이 완료되었습니다.");
         response.setApplicationId(applicationId);
         response.setOptionId(option.getOptionId());
         OptionDto after = optionDao.findById(req.getOptionId());
