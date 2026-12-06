@@ -114,7 +114,7 @@ function checkAdminResponse(response) {
     }
 }
 
-//신천장 명단 불러오기
+//신청자 명단 불러오기
 async function getApplicants(eventId){
 	const response = await fetch(`/api/admin/events/${eventId}/applications`);
 	
