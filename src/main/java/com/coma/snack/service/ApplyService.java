@@ -3,7 +3,6 @@ package com.coma.snack.service;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
@@ -12,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.coma.snack.dao.ApplicationDao;
 import com.coma.snack.dao.EventDao;
+import com.coma.snack.dao.MemberDao;
 import com.coma.snack.dao.OptionDao;
 import com.coma.snack.dto.ApplicationDto;
 import com.coma.snack.dto.ApplyRequest;
@@ -21,26 +21,23 @@ import com.coma.snack.dto.EventStatus;
 import com.coma.snack.dto.OptionDto;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
-import com.coma.snack.dao.MemberDao;
 
 @Service
 public class ApplyService {
 
-    @Autowired
-    private EventDao eventDao;
-
-    @Autowired
-    private OptionDao optionDao;
-
-    @Autowired
-    private ApplicationDao applicationDao;
+    private final EventDao eventDao;
+    private final OptionDao optionDao;
+    private final ApplicationDao applicationDao;
+    private final MemberDao memberDao;
+    private final EventService eventService;
     
-    @Autowired
-    private MemberDao memberDao;
-
-    @Autowired
-    private EventService eventService;
-    
+    public ApplyService(EventDao eventDao, OptionDao optionDao, ApplicationDao applicationDao, MemberDao memberDao, EventService eventService) {
+    	this.eventDao = eventDao;
+    	this.optionDao = optionDao;
+    	this.applicationDao = applicationDao;
+    	this.memberDao = memberDao;
+    	this.eventService = eventService;
+    }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public ApplyResponse apply(Integer eventId, ApplyRequest req) {
@@ -104,10 +101,7 @@ public class ApplyService {
         }
 
         // 8. 성공 응답
-        ApplyResponse response = new ApplyResponse();
-        response.setSuccess(true);
-        response.setCode("SUCCESS");
-        response.setMessage("신청이 완료되었습니다.");
+        ApplyResponse response = ApplyResponse.success("신청이 완료되었습니다.");
         response.setApplicationId(applicationId);
         response.setOptionId(option.getOptionId());
         OptionDto after = optionDao.findById(req.getOptionId());
