@@ -2,14 +2,13 @@ const loginForm = document.getElementById("login-form");
 const message = document.getElementById("message");
 
 async function login(event){
-	
 	event.preventDefault();
 	
 	const loginId = 
-		document.getElementById("signin-id").value.trim();
+		document.getElementById("login-id").value.trim();
 		
 	const password = 
-		document.getElementById("signin-password").value.trim();
+		document.getElementById("login-password").value.trim();
 	
 	const request = {
 		loginId: loginId,
