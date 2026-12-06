@@ -13,12 +13,12 @@ import com.coma.snack.dao.ApplicationDao;
 import com.coma.snack.dao.EventDao;
 import com.coma.snack.dao.MemberDao;
 import com.coma.snack.dao.OptionDao;
-import com.coma.snack.dto.ApplicationDto;
-import com.coma.snack.dto.ApplyRequest;
 import com.coma.snack.dto.ApplyResponse;
-import com.coma.snack.dto.EventDto;
-import com.coma.snack.dto.EventStatus;
-import com.coma.snack.dto.OptionDto;
+import com.coma.snack.dto.apply.ApplicationDto;
+import com.coma.snack.dto.apply.ApplyRequest;
+import com.coma.snack.dto.event.EventDto;
+import com.coma.snack.dto.event.EventStatus;
+import com.coma.snack.dto.event.OptionDto;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
 

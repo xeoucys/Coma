@@ -7,6 +7,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import com.coma.snack.dto.*;
 //import ...dto.OptionDto;
+import com.coma.snack.dto.event.OptionDto;
 
 /**
  * event_option 테이블 접근 (담당: 변연경)

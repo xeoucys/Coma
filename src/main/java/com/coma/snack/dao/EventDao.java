@@ -17,7 +17,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
-import com.coma.snack.dto.EventDto;
+import com.coma.snack.dto.event.EventDto;
 
 @Repository
 public class EventDao {

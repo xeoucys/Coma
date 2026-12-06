@@ -11,7 +11,7 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
-import com.coma.snack.dto.AdminDto;
+import com.coma.snack.dto.admin.AdminDto;
 
 /**
  * admin(관리자 계정) 테이블 접근 (담당: 변연경)

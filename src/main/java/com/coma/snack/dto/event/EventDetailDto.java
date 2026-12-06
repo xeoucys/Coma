@@ -1,18 +1,20 @@
-package com.coma.snack.dto;
+package com.coma.snack.dto.event;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public class EventSummaryDto {
+public class EventDetailDto {
 	
 	private Integer eventId;
     private String name;
     private LocalDateTime openAt;
     private LocalDateTime closeAt;
     private EventStatus status;
+    private List<LocalDate> pickupDates;
     private List<OptionDto> options;
 
-    public EventSummaryDto() {
+    public EventDetailDto() {
     }
 
 	public Integer getEventId() {
@@ -53,6 +55,14 @@ public class EventSummaryDto {
 
 	public void setStatus(EventStatus status) {
 		this.status = status;
+	}
+
+	public List<LocalDate> getPickupDates() {
+		return pickupDates;
+	}
+
+	public void setPickupDates(List<LocalDate> pickupDates) {
+		this.pickupDates = pickupDates;
 	}
 
 	public List<OptionDto> getOptions() {

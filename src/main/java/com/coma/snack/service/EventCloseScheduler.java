@@ -7,7 +7,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import com.coma.snack.dao.EventDao;
-import com.coma.snack.dto.EventDto;
+import com.coma.snack.dto.event.EventDto;
 import com.coma.snack.websocket.StockNotifier;
 
 @Component

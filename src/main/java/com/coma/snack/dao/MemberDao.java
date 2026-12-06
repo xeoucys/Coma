@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import com.coma.snack.dto.MemberDto;
+import com.coma.snack.dto.admin.MemberDto;
 
 /**
  * member(납부자 명단) 테이블 접근 (담당: 변연경)

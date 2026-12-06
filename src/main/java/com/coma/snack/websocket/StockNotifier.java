@@ -2,7 +2,6 @@ package com.coma.snack.websocket;
 
 import org.springframework.stereotype.Component;
 
-import com.coma.snack.dto.StockMessage;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
