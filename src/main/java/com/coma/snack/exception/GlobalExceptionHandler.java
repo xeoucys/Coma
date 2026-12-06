@@ -31,11 +31,6 @@ public class GlobalExceptionHandler {
     }
 
     private ResponseEntity<ApplyResponse> makeResponse(ErrorCode errorCode) {
-        ApplyResponse response = new ApplyResponse();
-        response.setSuccess(false);
-        response.setCode(errorCode.name());
-        response.setMessage(errorCode.getMessage());
-
-        return ResponseEntity.status(errorCode.getStatus()).body(response);
+        return ResponseEntity.status(errorCode.getStatus()).body(ApplyResponse.fail(errorCode));
     }
 }
