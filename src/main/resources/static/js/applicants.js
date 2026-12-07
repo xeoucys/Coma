@@ -3,6 +3,7 @@ const linkButton = document.getElementById("link-button");
 const eventListSection = document.getElementById("event-list-section");
 const eventDetailSection = document.getElementById("event-detail-section");
 const backButton = document.getElementById("back-button");
+const APPLICANT_COLUMN_COUNT = 6;
 
 // 행사 상태별 안내 문구
 const statusMessages = {
@@ -358,7 +359,7 @@ function renderApplicants(applicants) {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
 
-        cell.colSpan = 6;
+        cell.colSpan = APPLICANT_COLUMN_COUNT;
         cell.textContent = "신청자가 없습니다.";
 
         row.appendChild(cell);
