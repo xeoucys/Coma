@@ -3,6 +3,7 @@ const viewButton = document.getElementById("view-button");
 const message = document.getElementById("message");
 const eventList = document.getElementById("my-list");
 const myCards = document.querySelector(".my-cards");
+const DATE_TIME_DISPLAY_LENGTH = 16;
 
 let isSubmitting=false;
 
@@ -44,7 +45,7 @@ function formatDateTime(dateTime) {
     }
     return dateTime
         .replace("T", " ")
-        .substring(0, 16);
+        .substring(0, DATE_TIME_DISPLAY_LENGTH);
 }
 
 //행사 정보 렌더링

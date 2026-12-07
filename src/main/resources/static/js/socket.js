@@ -1,3 +1,5 @@
+const RECONNECT_DELAY_MS = 3000;
+
 function connectWebSocket() {
 
     let socket;
@@ -60,7 +62,7 @@ function connectWebSocket() {
 
             clearTimeout(reconnectTimer);
 
-            reconnectTimer = setTimeout(connect, 3000);
+            reconnectTimer = setTimeout(connect, RECONNECT_DELAY_MS);
         };
 
         // 연결 오류

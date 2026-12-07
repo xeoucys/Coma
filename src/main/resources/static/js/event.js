@@ -3,7 +3,7 @@ const eventId = params.get("eventId");
 const applyForm = document.getElementById("apply-form");
 const applyButton = document.getElementById("apply-button");
 const message = document.getElementById("message");
-
+const DATE_TIME_DISPLAY_LENGTH = 16;
 
 //행사 및 신청 상태 관리
 let currentEvent = null;
@@ -50,7 +50,7 @@ function formatDateTime(dateTime) {
     }
     return dateTime
         .replace("T", " ")
-        .substring(0, 16);
+        .substring(0, DATE_TIME_DISPLAY_LENGTH);
 }
 
 //간식 옵션 출력
