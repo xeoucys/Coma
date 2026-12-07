@@ -174,7 +174,7 @@ window.addEventListener("socket-message", event => {
 window.addEventListener("socket-reconnected", async () => {
     try {
         const events = await getEvents();
-        renderEvents(mockEvents);
+        renderEvents(events);
         document.getElementById("connection-status").hidden = true;
     } catch (error) {
         console.error("행사 목록 갱신 실패:", error);
@@ -291,7 +291,7 @@ function renderOptionSummary(event) {
 }
 
 //신청자 정보 행 생성
-function createApplicationRow(applicant) {
+function createApplicantRow(applicant) {
 	const row = document.createElement("tr");
 	
 	const values = [
@@ -341,8 +341,8 @@ function createApplicationRow(applicant) {
 		}
 	});
 	
-	paidCell.appendchild(checkbox);
-	row.appendChild(paidcell);
+	paidCell.appendChild(checkbox);
+	row.appendChild(paidCell);
 	
 	return row;
 }

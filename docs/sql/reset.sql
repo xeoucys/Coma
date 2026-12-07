@@ -1,3 +1,4 @@
+-- 테스트 신청 내역 변경/추가 시 data.sql / reset.sql 둘 다 수정할 것
 USE coma_db;
 
 DELETE FROM application;

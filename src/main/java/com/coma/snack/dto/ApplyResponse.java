@@ -1,5 +1,7 @@
 package com.coma.snack.dto;
 
+import com.coma.snack.exception.ErrorCode;
+
 public class ApplyResponse {
 	
 	private boolean success; // 성공 여부
@@ -11,6 +13,24 @@ public class ApplyResponse {
     private boolean eventClosed; // 이 신청으로 행사가 마감됐는지 (2순위)
 
     public ApplyResponse() {
+    }
+    
+    // 성공 응답 만들기
+    public static ApplyResponse success(String message) {
+        ApplyResponse response = new ApplyResponse();
+        response.setSuccess(true);
+        response.setCode("SUCCESS");
+        response.setMessage(message);
+        return response;
+    }
+
+    // 실패 응답 만들기
+    public static ApplyResponse fail(ErrorCode errorCode) {
+        ApplyResponse response = new ApplyResponse();
+        response.setSuccess(false);
+        response.setCode(errorCode.name());
+        response.setMessage(errorCode.getMessage());
+        return response;
     }
 
 	public boolean isSuccess() {
