@@ -113,7 +113,7 @@ function checkAdminResponse(response) {
 async function getApplicants(eventId){
 	const response = await fetch(`/api/admin/events/${eventId}/applications`);
 	
-	checkresponse(response, "서버 요청에 시패했습니다.");
+	checkResponse(response, "서버 요청에 시패했습니다.");
 	
 	return await response.json();
 }
@@ -125,7 +125,7 @@ async function updatePaid(applicationId, paid){
 		createJsonOptions("PATCH", {paid: paid})
 	);
 	
-	checkresponse(response, "서버 요청에 시패했습니다.");
+	checkResponse(response, "서버 요청에 시패했습니다.");
 	
 	return await response.json();
 }
@@ -137,5 +137,5 @@ async function deleteEvent(eventId){
 		}
 	);
 	
-	checkresponse(response, "행사 삭제에 실패했습니다.");
+	checkResponse(response, "행사 삭제에 실패했습니다.");
 }
