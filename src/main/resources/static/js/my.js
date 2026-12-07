@@ -6,6 +6,18 @@ const myCards = document.querySelector(".my-cards");
 
 let isSubmitting=false;
 
+//학생회비 납부자 입력 정보 조회
+function getMyInput() {
+	const studentId = 
+	    document.getElementById("member-id").value.trim();
+
+	const name = 
+	    document.getElementById("member-name").value.trim();
+
+	return {studentId, name};
+}
+
+
 // 행사 카드 생성
 function createMyCard(event) {
 
@@ -75,12 +87,8 @@ function updateViewButton() {
         return;
     }
 
-    const studentId =
-        document.getElementById("my-id").value.trim();
-
-    const name =
-        document.getElementById("my-name").value.trim();
-
+	const {studentId, nane} = getMyInput();
+	
     if (!studentId || !name) {
         viewButton.disabled = true;
     } else {
@@ -100,12 +108,8 @@ async function handleSubmit(event){
 		return;
 	}
 	
-	const studentId =
-	    document.getElementById("my-id").value.trim();
-
-	const name =
-	    document.getElementById("my-name").value.trim();
-		
+	const {studentId, name} = getMyInput();
+	
 	isSubmitting = true;
 	updateViewButton();
 	
