@@ -131,21 +131,7 @@ function updateStock(message) {
             option.dataset.eventId === String(message.eventId) &&
             option.dataset.optionId === String(message.optionId)
         ) {
-            // 상세 화면
-            if (option.classList.contains("option-count")) {
-                option.textContent = `${message.remaining}개`;
-            } else {
-                // 행사 목록 화면
-                option.textContent =
-                    message.remaining === 0
-                        ? "품절"
-                        : `${message.remaining}개 남음`;
-            }
-
-            option.classList.toggle(
-                "sold-out",
-                message.remaining === 0
-            );
+            updateRemainingText(option, message, remaining);
         }
     });
 }
@@ -291,10 +277,8 @@ function renderOptionSummary(event) {
                     : parseInt(remainingElement.textContent, 10);
         }
 
-        count.textContent = `${remaining}개`;
-
-        count.classList.toggle("sold-out", remaining === 0);
-
+        updateRemainingText(count, remaining);
+		
         card.append(name, label, count);
         summary.appendChild(card);
     });
