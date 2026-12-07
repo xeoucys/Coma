@@ -5,6 +5,16 @@ const logoutButton = document.getElementById("logout-button");
 
 let isSubmitting = false;
 
+//학생회비 납부자 입력 정보 조회
+function getMemberInput() {
+	const studentId = 
+	    document.getElementById("member-id").value.trim();
+
+	const name = 
+	    document.getElementById("member-name").value.trim();
+
+	return {studentId, name};
+}
 //등록 버튼 활성화 및 비활성화
 function updateRegisterButton() {
     if (isSubmitting) {
@@ -13,11 +23,7 @@ function updateRegisterButton() {
         return;
     }
 
-    const studentId = 
-        document.getElementById("member-id").value.trim();
-
-    const name = 
-        document.getElementById("member-name").value.trim();
+	const {studentId, name} = getMemberInput();
 
     if (!studentId || !name) {
         uploadButton.disabled = true;
@@ -38,11 +44,7 @@ async function handleSubmit(event){
 		return;
 	}	
 
-	const studentId =
-		document.getElementById("member-id").value.trim();
-		
-	const name =
-		document.getElementById("member-name").value.trim();
+	const {studentId, name} = getMemberInput();
 	
 	const request = {
 		studentId: studentId,
