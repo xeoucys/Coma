@@ -11,6 +11,20 @@ const statusMessages = {
     CLOSED: "신청 마감"
 };
 
+// 옵션 잔여 수량 및 품절 상태 표시
+function updateRemainingText(element, remaining) {
+    if (element.classList.contains("option-count")) {
+        element.textContent = `${remaining}개`;
+    } else {
+        element.textContent =
+            remaining === 0
+                ? "품절"
+                : `${remaining}개 남음`;
+    }
+
+    element.classList.toggle("sold-out", remaining === 0);
+}
+
 // 행사 카드 생성
 function createEventCard(event) {
     const card = document.createElement("article");
@@ -43,12 +57,8 @@ function createEventCard(event) {
         const remaining = document.createElement("span");
         remaining.dataset.eventId = event.eventId;
         remaining.dataset.optionId = option.optionId;
-        remaining.textContent =
-            option.remaining === 0
-                ? "품절"
-                : `${option.remaining}개 남음`;
-				remaining.classList.toggle("sold-out", option.remaining === 0);
-        optionRow.append(optionName, remaining);
+		updateRemainingText(remaining, option.remaining);		
+		optionRow.append(optionName, remaining);
         card.appendChild(optionRow);
     });
 	
