@@ -1,3 +1,4 @@
+const HTTP_UNAUTHORIZED = 401;
 
 // 행사 목록과 옵션별 남은 수량 조회
 async function getEvents(){
@@ -108,7 +109,7 @@ async function adminLogout(){
 
 // 관리자 인증 확인
 function checkAdminResponse(response) {
-    if (response.status === 401) {
+    if (response.status === HTTP_UNAUTHORIZED) {
         window.location.replace("login.html");
         throw new Error("로그인이 필요합니다.");
     }
