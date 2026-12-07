@@ -27,21 +27,6 @@ h1 {
     margin: 32px 0;
 }
 
-#my-page{
-	font-size: 14px;
-	text-align: right;
-	cursor: pointer;
-}
-
-#my-page:hover{
-	text-decoration: underline;
-}
-.divider {
-	
-    border: 1px light black;
-    margin-bottom: 32px;
-}
-
 /* 행사 목록 */
 #event-list {
     display: flex;
@@ -116,4 +101,27 @@ h1 {
     color: red;
     font-size: 14px;
     text-align: center;
+}
+
+/* 상단 영역 */
+
+.top-margin {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 10px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #333;
+}
+
+
+#login-button,
+#signin-button,
+#my-page {
+    background: transparent;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
 }

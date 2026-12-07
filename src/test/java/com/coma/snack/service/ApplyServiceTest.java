@@ -17,10 +17,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.coma.snack.dao.EventDao;
-import com.coma.snack.dto.ApplyRequest;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
 import com.coma.snack.dto.ApplyResponse;
+import com.coma.snack.dto.apply.ApplyRequest;
 
 @SpringBootTest
 class ApplyServiceTest {

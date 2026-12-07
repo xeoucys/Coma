@@ -1,11 +1,4 @@
-/**
- * event 테이블 접근 (담당: 변연경)
- *
- * TODO (JdbcTemplate 사용)
- * - findAll(): List<EventDto>
- * - findById(Integer eventId): EventDto
- * - findPickupDates(Integer eventId): List<LocalDate>
- */
+
 package com.coma.snack.dao;
 import java.sql.Timestamp;
 import java.time.LocalDate;
@@ -17,7 +10,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
-import com.coma.snack.dto.EventDto;
+import com.coma.snack.dto.event.EventDto;
+
+//event 테이블 접근 (담당: 변연경)
 
 @Repository
 public class EventDao {

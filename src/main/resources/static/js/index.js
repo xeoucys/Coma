@@ -164,3 +164,11 @@ connectWebSocket();
 document.getElementById("my-page").addEventListener("click", () => {
     window.location.href = "my.html";
 });
+
+document.getElementById("signin-button").addEventListener("click", () => {
+	window.location.href = "signin.html";
+});
+
+document.getElementById("login-button").addEventListener("click", () => {
+	window.location.href = "login.html";
+})

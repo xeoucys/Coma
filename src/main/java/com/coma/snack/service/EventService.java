@@ -4,15 +4,14 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.coma.snack.dao.EventDao;
 import com.coma.snack.dao.OptionDao;
-import com.coma.snack.dto.EventDetailDto;
-import com.coma.snack.dto.EventDto;
-import com.coma.snack.dto.EventStatus;
-import com.coma.snack.dto.EventSummaryDto;
+import com.coma.snack.dto.event.EventDetailDto;
+import com.coma.snack.dto.event.EventDto;
+import com.coma.snack.dto.event.EventStatus;
+import com.coma.snack.dto.event.EventSummaryDto;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
 
@@ -20,11 +19,13 @@ import com.coma.snack.exception.ErrorCode;
 @Service
 public class EventService {
 
-    @Autowired
-    private EventDao eventDao;
-
-    @Autowired
-    private OptionDao optionDao;
+    private final EventDao eventDao;
+    private final OptionDao optionDao;
+    
+    public EventService(EventDao eventDao, OptionDao optionDao) {
+    	this.eventDao = eventDao;
+    	this.optionDao = optionDao;
+    }
 
     // GET /api/events
     public List<EventSummaryDto> getEvents() {

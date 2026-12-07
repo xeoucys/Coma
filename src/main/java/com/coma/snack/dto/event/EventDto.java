@@ -1,4 +1,4 @@
-package com.coma.snack.dto;
+package com.coma.snack.dto.event;
 
 import java.time.LocalDateTime;
 

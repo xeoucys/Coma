@@ -18,9 +18,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import com.coma.snack.dao.EventDao;
-import com.coma.snack.dto.AdminSignupRequest;
-import com.coma.snack.dto.ApplicationDto;
-import com.coma.snack.dto.ApplyRequest;
+import com.coma.snack.dto.admin.AdminSignupRequest;
+import com.coma.snack.dto.apply.ApplicationDto;
+import com.coma.snack.dto.apply.ApplyRequest;
 import com.coma.snack.exception.ApplyException;
 import com.coma.snack.exception.ErrorCode;
 
