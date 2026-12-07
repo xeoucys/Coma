@@ -53,20 +53,47 @@ function formatDateTime(dateTime) {
         .substring(0, 16);
 }
 
-//간식 옵션 출력
+// 라디오 버튼 및 label 생성
+function createRadioItem(name, value) {
+    const label = document.createElement("label");
+    label.className = "radio-item";
+
+    const radio = document.createElement("input");
+
+    radio.type = "radio";
+    radio.name = name;
+    radio.value = value;
+    radio.required = true;
+
+    return { label, radio };
+}
+
+// 옵션 잔여 수량에 따른 화면 상태 변경
+function updateOptionState(radio, label, remainingText, remaining) {
+    const isSoldOut = remaining <= 0;
+
+    radio.disabled = isSoldOut;
+
+    if (isSoldOut) {
+        radio.checked = false;
+    }
+
+    label.classList.toggle("disabled", isSoldOut);
+    remainingText.classList.toggle("sold-out", isSoldOut);
+
+    remainingText.textContent = isSoldOut
+        ? "품절"
+        : `잔여 ${remaining}개`;
+}
+
+// 간식 옵션 출력
 function renderOptions(options) {
     const optionList = document.getElementById("option-list");
     optionList.replaceChildren();
-    options.forEach(option => {
-        const label = document.createElement("label");
-        label.className = "radio-item";
-		
-        const radio = document.createElement("input");
 
-        radio.type = "radio";
-        radio.name = "optionId";
-        radio.value = option.optionId;
-        radio.required = true;
+    options.forEach(option => {
+        const { label, radio } =
+            createRadioItem("optionId", option.optionId);
 
         const name = document.createElement("span");
         name.textContent = option.name;
@@ -74,37 +101,28 @@ function renderOptions(options) {
         const remaining = document.createElement("span");
         remaining.className = "remaining";
 
-        if (option.remaining <= 0) {
-            radio.disabled = true;
-            label.classList.add("disabled");
-            remaining.classList.add("sold-out");
-            remaining.textContent = "품절";
-        } else {
-            remaining.textContent =
-                `잔여 ${option.remaining}개`;
-        }
+        updateOptionState(
+            radio,
+            label,
+            remaining,
+            option.remaining
+        );
+
         label.append(radio, name, remaining);
         optionList.appendChild(label);
     });
 }
 
-
-//수령일 선택지 출력
+// 수령일 선택지 출력
 function renderPickupDates(pickupDates) {
     const pickupDateList =
         document.getElementById("pickup-date-list");
 
     pickupDateList.replaceChildren();
+
     pickupDates.forEach(date => {
-        const label = document.createElement("label");
-        label.className = "radio-item";
-
-        const radio = document.createElement("input");
-
-        radio.type = "radio";
-        radio.name = "pickupDate";
-        radio.value = date;
-        radio.required = true;
+        const { label, radio } =
+            createRadioItem("pickupDate", date);
 
         const dateText = document.createElement("span");
         dateText.textContent = date;
@@ -172,16 +190,18 @@ function showPopup(text) {
 }
 
 
-//옵션 잔여 수량 갱신
+// 옵션 잔여 수량 갱신
 function updateOptionStock(optionId, remaining) {
     const option = currentEvent.options.find(
         option => Number(option.optionId) === Number(optionId)
     );
+
     if (!option) {
         return;
     }
+
     option.remaining = remaining;
-	
+
     const radios = document.querySelectorAll(
         'input[name="optionId"]'
     );
@@ -189,6 +209,7 @@ function updateOptionStock(optionId, remaining) {
     const radio = Array.from(radios).find(
         radio => Number(radio.value) === Number(optionId)
     );
+
     if (!radio) {
         return;
     }
@@ -198,19 +219,12 @@ function updateOptionStock(optionId, remaining) {
     const remainingText =
         label.querySelector(".remaining");
 
-    if (remaining <= 0) {
-        radio.disabled = true;
-        radio.checked = false;
-        label.classList.add("disabled");
-        remainingText.classList.add("sold-out");
-        remainingText.textContent = "품절";
-    } else {
-        radio.disabled = false;
-        label.classList.remove("disabled");
-        remainingText.classList.remove("sold-out");
-        remainingText.textContent =
-            `잔여 ${remaining}개`;
-    }
+    updateOptionState(
+        radio,
+        label,
+        remainingText,
+        remaining
+    );
 
     updateApplyButton();
 }
