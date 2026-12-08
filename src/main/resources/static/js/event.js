@@ -53,38 +53,45 @@ function formatDateTime(dateTime) {
         .substring(0, 16);
 }
 
-//간식 옵션 출력
+// 간식 옵션 요소 생성
+function createOptionItem(option) {
+    const label = document.createElement("label");
+    label.className = "radio-item";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "optionId";
+    radio.value = option.optionId;
+    radio.required = true;
+
+    const name = document.createElement("span");
+    name.textContent = option.name;
+
+    const remaining = document.createElement("span");
+    remaining.className = "remaining";
+
+    if (option.remaining <= 0) {
+        radio.disabled = true;
+        label.classList.add("disabled");
+        remaining.classList.add("sold-out");
+        remaining.textContent = "품절";
+    } else {
+        remaining.textContent =
+            `잔여 ${option.remaining}개`;
+    }
+
+    label.append(radio, name, remaining);
+
+    return label;
+}
+
+// 간식 옵션 출력
 function renderOptions(options) {
     const optionList = document.getElementById("option-list");
     optionList.replaceChildren();
+
     options.forEach(option => {
-        const label = document.createElement("label");
-        label.className = "radio-item";
-		
-        const radio = document.createElement("input");
-
-        radio.type = "radio";
-        radio.name = "optionId";
-        radio.value = option.optionId;
-        radio.required = true;
-
-        const name = document.createElement("span");
-        name.textContent = option.name;
-
-        const remaining = document.createElement("span");
-        remaining.className = "remaining";
-
-        if (option.remaining <= 0) {
-            radio.disabled = true;
-            label.classList.add("disabled");
-            remaining.classList.add("sold-out");
-            remaining.textContent = "품절";
-        } else {
-            remaining.textContent =
-                `잔여 ${option.remaining}개`;
-        }
-        label.append(radio, name, remaining);
-        optionList.appendChild(label);
+        optionList.appendChild(createOptionItem(option));
     });
 }
 
