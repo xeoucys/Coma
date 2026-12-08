@@ -53,38 +53,45 @@ function formatDateTime(dateTime) {
         .substring(0, 16);
 }
 
-//간식 옵션 출력
+// 간식 옵션 요소 생성
+function createOptionItem(option) {
+    const label = document.createElement("label");
+    label.className = "radio-item";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "optionId";
+    radio.value = option.optionId;
+    radio.required = true;
+
+    const name = document.createElement("span");
+    name.textContent = option.name;
+
+    const remaining = document.createElement("span");
+    remaining.className = "remaining";
+
+    if (option.remaining <= 0) {
+        radio.disabled = true;
+        label.classList.add("disabled");
+        remaining.classList.add("sold-out");
+        remaining.textContent = "품절";
+    } else {
+        remaining.textContent =
+            `잔여 ${option.remaining}개`;
+    }
+
+    label.append(radio, name, remaining);
+
+    return label;
+}
+
+// 간식 옵션 출력
 function renderOptions(options) {
     const optionList = document.getElementById("option-list");
     optionList.replaceChildren();
+
     options.forEach(option => {
-        const label = document.createElement("label");
-        label.className = "radio-item";
-		
-        const radio = document.createElement("input");
-
-        radio.type = "radio";
-        radio.name = "optionId";
-        radio.value = option.optionId;
-        radio.required = true;
-
-        const name = document.createElement("span");
-        name.textContent = option.name;
-
-        const remaining = document.createElement("span");
-        remaining.className = "remaining";
-
-        if (option.remaining <= 0) {
-            radio.disabled = true;
-            label.classList.add("disabled");
-            remaining.classList.add("sold-out");
-            remaining.textContent = "품절";
-        } else {
-            remaining.textContent =
-                `잔여 ${option.remaining}개`;
-        }
-        label.append(radio, name, remaining);
-        optionList.appendChild(label);
+        optionList.appendChild(createOptionItem(option));
     });
 }
 
@@ -215,56 +222,61 @@ function updateOptionStock(optionId, remaining) {
     updateApplyButton();
 }
 
+// 간식 신청 요청 객체 생성
+function createApplyRequest() {
+    const studentId =
+        document.getElementById("student-id").value.trim();
 
-//신청 처리
-async function handleSubmit(event) {
-    // 페이지 새로고침 방지
-    event.preventDefault();
-    // 중복 요청 방지
-    if (isSubmitting || applyButton.disabled) {
-        return;
-    }
-	
-	// 사용자 입력값 가져오기
-	    const studentId =
-	        document.getElementById("student-id").value.trim();
+    const name =
+        document.getElementById("student-name").value.trim();
 
-	    const name =
-	        document.getElementById("student-name").value.trim();
+    const phone =
+        document.getElementById("phone").value.trim();
 
-	    const phone =
-	        document.getElementById("phone").value.trim();
+    const selectedOption = document.querySelector(
+        'input[name="optionId"]:checked:not(:disabled)'
+    );
 
-	    const selectedOption = document.querySelector(
-	        'input[name="optionId"]:checked:not(:disabled)'
-	    );
+    const selectedDate = document.querySelector(
+        'input[name="pickupDate"]:checked'
+    );
 
-	    const selectedDate = document.querySelector(
-	        'input[name="pickupDate"]:checked'
-	    );
-
-    const request = {
+    return {
         studentId: studentId,
         name: name,
         phone: phone,
         optionId: Number(selectedOption.value),
         pickupDate: selectedDate.value
-
     };
-	
+}
+
+// 신청 처리
+async function handleSubmit(event) {
+    // 페이지 새로고침 방지
+    event.preventDefault();
+
+    // 중복 요청 방지
+    if (isSubmitting || applyButton.disabled) {
+        return;
+    }
+
+    const request = createApplyRequest();
+
     isSubmitting = true;
     updateApplyButton();
-	
-    try {
 
+    try {
         const result = await apply(eventId, request);
 
         if (result.success) {
-			updateOptionStock(result.optionId, result.remaining);
-		}
-		
-		showPopup(result.message);
-		
+            updateOptionStock(
+                result.optionId,
+                result.remaining
+            );
+        }
+
+        showPopup(result.message);
+
     } catch (error) {
         console.error(error);
         showPopup(error.message);

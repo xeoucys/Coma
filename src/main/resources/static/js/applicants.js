@@ -11,6 +11,59 @@ const statusMessages = {
     CLOSED: "신청 마감"
 };
 
+// 옵션별 잔여 수량 표시 요소 생성
+function createOptionRow(eventId, option){
+	const optionRow = document.createElement("p");
+
+	const optionName = document.createElement("span");
+	optionName.textContent = `${option.name}: `;
+
+    const remaining = document.createElement("span");
+    remaining.dataset.eventId = eventId;
+    remaining.dataset.optionId = option.optionId;
+
+	remaining.textContent =
+	    option.remaining === 0
+	        ? "품절"
+	        : `${option.remaining}개 남음`;
+
+	remaining.classList.toggle("sold-out", option.remaining === 0);
+
+	optionRow.append(optionName, remaining);
+
+	return optionRow;
+}
+
+// 행사 삭제 버튼 생성 및 이벤트 연결
+function createDeleteButton(eventId, card) {
+    const deleteButton = document.createElement("button");
+
+    deleteButton.className = "delete-button";
+    deleteButton.type = "button";
+    deleteButton.textContent = "행사 삭제";
+
+    deleteButton.addEventListener("click", async (e) => {
+        e.stopPropagation();
+
+        if (!confirm("삭제된 행사는 복구할 수 없습니다. 삭제 전 CSV 파일을 다운로드해 주세요. 정말 삭제하시겠습니까?")) {
+            return;
+        }
+
+        try {
+            await deleteEvent(eventId);
+
+            card.remove();
+
+            alert("행사가 삭제되었습니다.");
+        } catch (error) {
+            console.error(error);
+            alert("행사 삭제에 실패했습니다.");
+        }
+    });
+
+    return deleteButton;
+}
+   
 // 행사 카드 생성
 function createEventCard(event) {
     const card = document.createElement("article");
@@ -33,55 +86,17 @@ function createEventCard(event) {
     status.className = `event-status ${event.status}`;
     status.textContent = statusMessages[event.status] || "상태 확인 필요";
 
-    // 옵션별 남은 수량
-    event.options.forEach(option => {
-        const optionRow = document.createElement("p");
-
-        const optionName = document.createElement("span");
-        optionName.textContent = `${option.name}: `;
-
-        const remaining = document.createElement("span");
-        remaining.dataset.eventId = event.eventId;
-        remaining.dataset.optionId = option.optionId;
-        remaining.textContent =
-            option.remaining === 0
-                ? "품절"
-                : `${option.remaining}개 남음`;
-				remaining.classList.toggle("sold-out", option.remaining === 0);
-        optionRow.append(optionName, remaining);
-        card.appendChild(optionRow);
-    });
+	// 옵션별 남은 수량
+	event.options.forEach(option => {
+	    card.appendChild(createOptionRow(event.eventId, option));
+	});
 	
 	// 카드 하단 영역
 	const footer = document.createElement("div");
 	footer.className = "card-footer";
 
 	// 행사 삭제 버튼
-	const deleteButton = document.createElement("button");
-	deleteButton.className = "delete-button";
-	deleteButton.type = "button";
-	deleteButton.textContent = "행사 삭제";
-
-	// 행사 삭제 버튼 클릭 이벤트
-	deleteButton.addEventListener("click", async (e) => {
-	    e.stopPropagation();
-
-	    if (!confirm("삭제된 행사는 복구할 수 없습니다. 삭제 전 CSV 파일을 다운로드해 주세요. 정말 삭제하시겠습니까?")) {
-	        return;
-	    }
-
-	    try {
-	        await deleteEvent(event.eventId);
-
-	        card.remove();
-
-	        alert("행사가 삭제되었습니다.");
-
-	    } catch (error) {
-	        console.error(error);
-	        alert("행사 삭제에 실패했습니다.");
-	    }
-	});
+	const deleteButton = createDeleteButton(event.eventId, card);
 
 	// 카드 하단에 행사 상태 및 삭제 버튼 추가
 	footer.append(status, deleteButton);
@@ -239,6 +254,49 @@ function showEventList() {
     window.scrollTo(0, 0);
 }
 
+// 최신 잔여 수량 조회
+function getLatestRemaining(eventId, option) {
+    const remainingElement = document.querySelector(
+        `.event-card [data-event-id="${eventId}"][data-option-id="${option.optionId}"]`
+    );
+
+    if (remainingElement) {
+        return remainingElement.textContent === "품절"
+            ? 0
+            : parseInt(remainingElement.textContent, 10);
+    }
+
+    return option.remaining;
+}
+
+// 옵션별 집계 카드 생성
+function createOptionSummaryCard(eventId, option) {
+    const card = document.createElement("div");
+    card.className = "option-card";
+
+    const name = document.createElement("h3");
+    name.textContent = option.name;
+
+    const label = document.createElement("p");
+    label.className = "option-label";
+    label.textContent = "잔여 수량";
+
+    const count = document.createElement("p");
+    count.className = "option-count";
+
+    count.dataset.eventId = eventId;
+    count.dataset.optionId = option.optionId;
+
+    const remaining = getLatestRemaining(eventId, option);
+
+    count.textContent = `${remaining}개`;
+    count.classList.toggle("sold-out", remaining === 0);
+
+    card.append(name, label, count);
+
+    return card;
+}
+
 // 옵션별 집계 표시
 function renderOptionSummary(event) {
     const summary = document.getElementById("option-summary");
@@ -246,105 +304,77 @@ function renderOptionSummary(event) {
     summary.replaceChildren();
 
     event.options.forEach(option => {
-
-        // 옵션 카드
-        const card = document.createElement("div");
-        card.className = "option-card";
-
-        // 옵션 이름
-        const name = document.createElement("h3");
-        name.textContent = option.name;
-
-        // 잔여 수량 안내
-        const label = document.createElement("p");
-        label.className = "option-label";
-        label.textContent = "잔여 수량";
-
-        // 잔여 수량
-        const count = document.createElement("p");
-        count.className = "option-count";
-
-        count.dataset.eventId = event.eventId;
-        count.dataset.optionId = option.optionId;
-
-        // 행사 목록의 최신 잔여 수량 확인
-        const remainingElement = document.querySelector(
-            `.event-card [data-event-id="${event.eventId}"][data-option-id="${option.optionId}"]`
+        summary.appendChild(
+            createOptionSummaryCard(event.eventId, option)
         );
-
-        let remaining = option.remaining;
-
-        if (remainingElement) {
-            remaining =
-                remainingElement.textContent === "품절"
-                    ? 0
-                    : parseInt(remainingElement.textContent, 10);
-        }
-
-        count.textContent = `${remaining}개`;
-
-        count.classList.toggle("sold-out", remaining === 0);
-
-        card.append(name, label, count);
-        summary.appendChild(card);
     });
 }
 
-//신청자 정보 행 생성
+// 입금 여부 변경 처리
+async function handlePaidChange(applicant, checkbox) {
+    const paid = checkbox.checked;
+
+    checkbox.disabled = true;
+
+    try {
+        const result = await updatePaid(
+            applicant.applicationId, paid
+        );
+
+        if (result.success === false) {
+            throw new Error("입금 여부 변경 실패");
+        }
+
+        applicant.paid = paid;
+
+    } catch (error) {
+        checkbox.checked = applicant.paid;
+        alert("입금 여부 변경에 실패했습니다.");
+        console.error(error);
+
+    } finally {
+        checkbox.disabled = false;
+    }
+}
+
+// 입금 여부 체크박스 생성
+function createPaidCell(applicant) {
+    const paidCell = document.createElement("td");
+    const checkbox = document.createElement("input");
+
+    checkbox.type = "checkbox";
+    checkbox.checked = applicant.paid;
+
+    checkbox.addEventListener("change", () => {
+        handlePaidChange(applicant, checkbox);
+    });
+
+    paidCell.appendChild(checkbox);
+
+    return paidCell;
+}
+
+// 신청자 정보 행 생성
 function createApplicantRow(applicant) {
-	const row = document.createElement("tr");
-	
-	const values = [
-		applicant.studentId,
-		applicant.name,
-		applicant.optionName,
-		applicant.appliedAt,
-		applicant.pickupDate
-	]
-	
-	values.forEach(value => {
-		const cell = document.createElement("td");
-		cell.textContent = value;
-		row.appendChild(cell);
-	})
-	
-	//입금 여부 체크박스
-	const paidCell = document.createElement("td");
-	const checkbox = document.createElement("input");
-	
-	checkbox.type = "checkbox";
-	checkbox.checked = applicant.paid;
-	
-	checkbox.addEventListener("change", async () =>{
-		const paid = checkbox.checked;
-		
-		checkbox.disabled = true;
-		
-		try {
-			const result = await updatePaid(
-		    	applicant.applicationId, paid
-		    );
+    const row = document.createElement("tr");
 
-		    if (result.success === false) {
-		    	throw new Error("입금 여부 변경 실패");
-		    }
-		    
-			applicant.paid = paid;
+    const values = [
+        applicant.studentId,
+        applicant.name,
+        applicant.optionName,
+        applicant.appliedAt,
+        applicant.pickupDate
+    ];
 
-		} catch (error) {
-			checkbox.checked = applicant.paid;
-			alert("입금 여부 변경에 실패했습니다.");
-			console.error(error);
+    values.forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+    });
 
-		} finally {
-			checkbox.disabled = false;
-		}
-	});
-	
-	paidCell.appendChild(checkbox);
-	row.appendChild(paidCell);
-	
-	return row;
+    row.appendChild(createPaidCell(applicant));
+
+    return row;
 }
 
 // 신청자 명단 렌더링

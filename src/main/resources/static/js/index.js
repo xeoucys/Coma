@@ -6,6 +6,29 @@ const statusMessages = {
     CLOSED: "신청 마감"
 };
 
+// 옵션별 잔여 수량 요소 생성
+function createOptionRow(eventId, option) {
+    const optionRow = document.createElement("p");
+
+    const optionName = document.createElement("span");
+    optionName.textContent = `${option.name}: `;
+
+    const remaining = document.createElement("span");
+    remaining.dataset.eventId = eventId;
+    remaining.dataset.optionId = option.optionId;
+
+    remaining.textContent =
+        option.remaining === 0
+            ? "품절"
+            : `${option.remaining}개 남음`;
+
+    remaining.classList.toggle("sold-out", option.remaining === 0);
+
+    optionRow.append(optionName, remaining);
+
+    return optionRow;
+}
+
 // 행사 카드 생성
 function createEventCard(event) {
     const card = document.createElement("article");
@@ -31,21 +54,7 @@ function createEventCard(event) {
 
     // 옵션별 남은 수량
     event.options.forEach(option => {
-        const optionRow = document.createElement("p");
-
-        const optionName = document.createElement("span");
-        optionName.textContent = `${option.name}: `;
-
-        const remaining = document.createElement("span");
-        remaining.dataset.eventId = event.eventId;
-        remaining.dataset.optionId = option.optionId;
-        remaining.textContent =
-            option.remaining === 0
-                ? "품절"
-                : `${option.remaining}개 남음`;
-				remaining.classList.toggle("sold-out", option.remaining === 0);
-        optionRow.append(optionName, remaining);
-        card.appendChild(optionRow);
+        card.appendChild(createOptionRow(event.eventId, option));
     });
 
 	if (event.status === "UPCOMING" || event.status === "CLOSED") {
